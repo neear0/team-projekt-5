@@ -4,6 +4,7 @@
   import type { AiConfig } from '@ooko/contracts';
   import { rubrics } from '$lib/rubrics.ts';
   import ReportView from '$lib/report/ReportView.svelte';
+  import AiSettings from '$lib/ai/AiSettings.svelte';
 
   const client = create_client();
 
@@ -25,7 +26,7 @@
   let controller: AbortController | null = null;
 
   const selected_rubric = $derived(rubrics.find((r) => r.id === rubric_id) ?? null);
-  const ai_config = $derived<AiConfig>(server_ai ? { provider: 'server' } : { provider: 'none' });
+  let ai_config = $state<AiConfig>({ provider: 'none' });
 
   /** Prihlásenie vypršalo: späť na prihlásenie a potom sem. */
   function go_to_login() {
@@ -107,11 +108,7 @@
       </select>
     </label>
 
-    <p class="hint">
-      {server_ai
-        ? 'AI hodnotenie je zapnuté (model servera).'
-        : 'AI hodnotenie je vypnuté, body sú iba za pravidlá overené nástrojmi.'}
-    </p>
+    <AiSettings {server_ai} bind:value={ai_config} />
 
     <div class="actions">
       <button type="submit" disabled={running}>Analyzovať</button>
@@ -212,11 +209,5 @@
     background: var(--color-info-bg);
     border-color: var(--color-info-border);
     color: var(--color-info-text);
-  }
-
-  .hint {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
   }
 </style>
