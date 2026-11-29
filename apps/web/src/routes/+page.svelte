@@ -1,8 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { ApiError, create_client, type Analysis } from '@ooko/client';
-  import type { AiConfig } from '@ooko/contracts';
+  import type { AiConfig, Rubric, RubricIssue } from '@ooko/contracts';
   import { rubrics } from '$lib/rubrics.ts';
+  import { to_rubric_options } from '$lib/rubric_options.ts';
+  import { read_rubric_file } from '$lib/rubric_upload.ts';
   import ReportView from '$lib/report/ReportView.svelte';
   import AiSettings from '$lib/ai/AiSettings.svelte';
 
@@ -15,7 +17,9 @@
   } as const;
 
   let repo_url = $state('');
-  let rubric_id = $state(rubrics[0]?.id ?? '');
+  let custom_rubrics = $state<Rubric[]>([]);
+  let rubric_key = $state(to_rubric_options(rubrics, 'built-in')[0]?.key ?? '');
+  let upload_issues = $state<RubricIssue[] | null>(null);
   let running = $state(false);
   let analysis = $state<Analysis | null>(null);
   let error_message = $state<string | null>(null);
@@ -25,12 +29,35 @@
 
   let controller: AbortController | null = null;
 
-  const selected_rubric = $derived(rubrics.find((r) => r.id === rubric_id) ?? null);
+  const rubric_options = $derived([
+    ...to_rubric_options(rubrics, 'built-in'),
+    ...to_rubric_options(custom_rubrics, 'custom'),
+  ]);
+  const selected_rubric = $derived(
+    rubric_options.find((o) => o.key === rubric_key)?.rubric ?? null,
+  );
   let ai_config = $state<AiConfig>({ provider: 'none' });
 
   /** Prihlásenie vypršalo: späť na prihlásenie a potom sem. */
   function go_to_login() {
     location.href = `/login.html?next=${encodeURIComponent(location.pathname)}`;
+  }
+
+  async function on_rubric_file(event: Event) {
+    const input = event.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    const result = await read_rubric_file(file);
+    input.value = '';
+
+    if (!result.success) {
+      upload_issues = result.issues;
+      return;
+    }
+    upload_issues = null;
+    custom_rubrics = [...custom_rubrics, result.rubric];
+    rubric_key = `custom:${result.rubric.id}`;
   }
 
   onMount(() => {
@@ -101,12 +128,31 @@
 
     <label>
       Rubrika (zadanie)
-      <select bind:value={rubric_id} disabled={running}>
-        {#each rubrics as rubric (rubric.id)}
-          <option value={rubric.id}>{rubric.title}</option>
+      <select bind:value={rubric_key} disabled={running}>
+        {#each rubric_options as option (option.key)}
+          <option value={option.key}>
+            {option.rubric.title}{option.source === 'custom' ? ' (vlastná)' : ''}
+          </option>
         {/each}
       </select>
     </label>
+
+    <label>
+      Nahrať vlastnú rubriku (YAML)
+      <input type="file" accept=".yaml,.yml,text/yaml" onchange={on_rubric_file} disabled={running} />
+    </label>
+
+    {#if upload_issues}
+      <ul class="issues">
+        {#each upload_issues as issue, i (i)}
+          <li>
+            {issue.path ? `${issue.path}: ` : ''}{issue.message}{issue.line
+              ? ` (riadok ${issue.line})`
+              : ''}
+          </li>
+        {/each}
+      </ul>
+    {/if}
 
     <AiSettings {server_ai} bind:value={ai_config} />
 
@@ -165,6 +211,13 @@
     font-size: 1rem;
     background: var(--color-surface);
     color: var(--color-text);
+  }
+
+  .issues {
+    margin: 0;
+    padding-left: var(--space-4);
+    font-size: 0.85rem;
+    color: var(--color-error-text);
   }
 
   .actions {
