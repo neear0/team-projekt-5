@@ -2,6 +2,7 @@
   import { group_criteria, type Analysis } from '@ooko/client';
   import CriterionCard from './CriterionCard.svelte';
   import LighthouseScores from './LighthouseScores.svelte';
+  import ScreenshotGallery from './ScreenshotGallery.svelte';
 
   let { analysis }: { analysis: Analysis } = $props();
 
@@ -22,6 +23,8 @@
   {#if report.lighthouse}
     <LighthouseScores scores={report.lighthouse} />
   {/if}
+
+  <ScreenshotGallery screenshots={analysis.runtime.screenshots} />
 
   {#each groups as group (group.title ?? '')}
     <div class="group">
