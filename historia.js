@@ -1,4 +1,4 @@
-// História zmien sa číta zo súboru commits.json, ktorý pravidelne aktualizuje GitHub Action.
+// História zmien sa číta zo súboru vetvy.json (všetky vetvy okrem main), ktorý pravidelne aktualizuje GitHub Action.
 const historia = document.getElementById("git-historia");
 
 function vypisChybuHistorie(sprava) {
@@ -58,7 +58,7 @@ function vytvorCommit(commit) {
     const meta = document.createElement("span");
     meta.className = "git-meta";
     const cas = datum.toLocaleTimeString("sk-SK", { hour: "2-digit", minute: "2-digit" });
-    meta.textContent = commit.autor + " · " + cas;
+    meta.textContent = commit.autor + " · " + cas + " · " + commit.vetva;
     telo.appendChild(meta);
     li.appendChild(telo);
 
@@ -72,14 +72,16 @@ function vytvorCommit(commit) {
 }
 
 function nacitajHistoriu() {
-    fetch("commits.json", { cache: "no-store" })
+    fetch("vetvy.json", { cache: "no-store" })
         .then(function (odpoved) {
             if (!odpoved.ok) {
-                throw new Error("commits.json sa nenašiel");
+                throw new Error("vetvy.json sa nenašiel");
             }
             return odpoved.json();
         })
-        .then(function (commity) {
+        .then(function (data) {
+            // najnovšie hore, zoznam má iba posledných 40 zmien
+            const commity = data.commity.slice().reverse().slice(0, 40);
             historia.innerHTML = "";
 
             if (commity.length === 0) {

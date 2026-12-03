@@ -40,11 +40,19 @@
 
         <div class="card">
             <h3>História zmien</h3>
-            <p class="trello-info">Posledné zmeny v repozitári projektu.</p>
+            <p class="trello-info">Posledné zmeny vo všetkých vetvách okrem main.</p>
             <div id="git-historia" class="git-historia">
                 <p>Načítavam...</p>
             </div>
         </div>
+        </div>
+
+        <div class="card">
+            <h3>Vetvy a commity</h3>
+            <p class="trello-info">Všetky vetvy repozitára a ich commity okrem vetvy main. Každý bod je jeden commit, odkaz vedie na GitHub. Prstenec je zlúčenie vetvy, prerušovaná čiara ukazuje, odkiaľ zlúčenie prišlo. Najnovšie commity sú vpravo.</p>
+            <div id="vetvy-graf" class="vetvy-hlavny">
+                <p>Načítavam...</p>
+            </div>
         </div>
 
         <div class="card">
@@ -301,6 +309,7 @@
 
     <script src="trello.js"></script>
     <script src="historia.js"></script>
+    <script src="vetvy.js"></script>
 
 </body>
 </html>

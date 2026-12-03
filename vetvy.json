@@ -1,0 +1,1152 @@
+{
+ "repozitar": "neear0/team-projekt-5",
+ "vynechane": "main",
+ "vetvy": [
+  {
+   "nazov": "01-web-setup",
+   "pocet": 14,
+   "od": "2026-10-27T02:24:35+01:00",
+   "do": "2026-11-26T04:47:00+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/tree/01-web-setup"
+  },
+  {
+   "nazov": "02-backend",
+   "pocet": 48,
+   "od": "2026-10-28T02:30:30+01:00",
+   "do": "2026-12-03T19:56:25+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/tree/02-backend"
+  },
+  {
+   "nazov": "03-frontend",
+   "pocet": 16,
+   "od": "2026-11-10T20:42:18+01:00",
+   "do": "2026-11-19T12:37:06+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/tree/03-frontend"
+  },
+  {
+   "nazov": "testovacia-stranka",
+   "pocet": 1,
+   "od": "2026-11-23T22:04:53+01:00",
+   "do": "2026-11-23T22:04:53+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/tree/testovacia-stranka"
+  },
+  {
+   "nazov": "deployment",
+   "pocet": 4,
+   "od": "2026-11-26T04:08:25+01:00",
+   "do": "2026-11-26T04:47:08+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/tree/deployment"
+  },
+  {
+   "nazov": "03-frontend-ai-settings",
+   "pocet": 9,
+   "od": "2026-11-26T04:12:37+01:00",
+   "do": "2026-12-03T19:54:39+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/tree/03-frontend-ai-settings"
+  }
+ ],
+ "commity": [
+  {
+   "sha": "d8a4410",
+   "sprava": "Trello cez trello.json, bez kľúčov v repozitári",
+   "autor": "neear0",
+   "datum": "2026-10-27T02:24:35+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/d8a44103babb6f731478e2cb3f93e2027bc560f0",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": []
+  },
+  {
+   "sha": "8b90664",
+   "sprava": "Stránka Vývoj namiesto Kalendára, zápisnice a uprataný Trello board",
+   "autor": "neear0",
+   "datum": "2026-10-27T02:36:44+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/8b90664f28974a07ce6b921dc2ae057081c29d1e",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "d8a4410"
+   ]
+  },
+  {
+   "sha": "93779ba",
+   "sprava": "Trello: skryté zoznamy, stav splnenia a podúlohy",
+   "autor": "neear0",
+   "datum": "2026-10-27T02:40:10+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/93779ba4aef29e3695a6b8ac6530e40864a0bf22",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "8b90664"
+   ]
+  },
+  {
+   "sha": "5deac4a",
+   "sprava": "História zmien na stránke Vývoj",
+   "autor": "neear0",
+   "datum": "2026-10-27T02:43:01+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/5deac4a1d12750a219430a026a9b0ac0d98d83b9",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "93779ba"
+   ]
+  },
+  {
+   "sha": "e3aed3f",
+   "sprava": "Vývoj: široké rozloženie, Trello vľavo a história vpravo",
+   "autor": "neear0",
+   "datum": "2026-10-27T02:45:34+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/e3aed3f0f9dc5b8d59d004035f595c12ed8e21f0",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "5deac4a"
+   ]
+  },
+  {
+   "sha": "4b57d94",
+   "sprava": "História zmien: časová os po dňoch s avatarmi",
+   "autor": "neear0",
+   "datum": "2026-10-27T02:49:42+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/4b57d9418227f10447203f33b71eefaf82310dfa",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "e3aed3f"
+   ]
+  },
+  {
+   "sha": "2fc6560",
+   "sprava": "Vývoj: dva stĺpce aj na užších oknách, vzhľad histórie",
+   "autor": "neear0",
+   "datum": "2026-10-27T02:50:01+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/2fc6560c90b9d8327f8cebb8406190075cbdd6da",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "4b57d94"
+   ]
+  },
+  {
+   "sha": "857fb29",
+   "sprava": "Zápisnica č. 2 (26. 10.)",
+   "autor": "neear0",
+   "datum": "2026-10-27T03:33:50+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/857fb29a888d4f543f9efcdadc949e765dc7c00f",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "2fc6560"
+   ]
+  },
+  {
+   "sha": "2260977",
+   "sprava": "Role v tíme",
+   "autor": "neear0",
+   "datum": "2026-10-27T11:14:41+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/2260977a38ebf81bf98552fef34f3b2a68f207a7",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "857fb29"
+   ]
+  },
+  {
+   "sha": "439078c",
+   "sprava": "Stránka Dokumenty s motivačným listom a prezentáciou",
+   "autor": "neear0",
+   "datum": "2026-10-28T01:48:20+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/439078c4e801b84cfda586428f3aeceb94a4e324",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "2260977"
+   ]
+  },
+  {
+   "sha": "95dda7e",
+   "sprava": "Dokumenty vedľa seba na širšej stránke",
+   "autor": "neear0",
+   "datum": "2026-10-28T01:52:13+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/95dda7e5acd7b86d1c8bacb6a0f90805f4d4c9ae",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "439078c"
+   ]
+  },
+  {
+   "sha": "a03d748",
+   "sprava": "Náhľady PDF na šírku okna",
+   "autor": "neear0",
+   "datum": "2026-10-28T01:54:39+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/a03d7484c3e2d1c0cfafe9d78fe720bf7976e14c",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "95dda7e"
+   ]
+  },
+  {
+   "sha": "6e1304e",
+   "sprava": "Pridaný základ projektu (pnpm, TypeScript, ESLint, Prettier, Vitest)",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:30:30+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/6e1304ec82740457c799244f6962a0b802418f34",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": []
+  },
+  {
+   "sha": "c275e9f",
+   "sprava": "Pridané schémy požiadaviek a odpovedí",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:31:46+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/c275e9fb10cbdcd6bdf772a0ac2dfadd28936c58",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "6e1304e"
+   ]
+  },
+  {
+   "sha": "f1dfa97",
+   "sprava": "Pridané spracovanie požiadaviek a chýb",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:32:59+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/f1dfa973ce86d862ab12b13d56bdc8fddecd1e1a",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "c275e9f"
+   ]
+  },
+  {
+   "sha": "744dfc0",
+   "sprava": "Pridané endpointy health, static, runtime a ai s ukážkovými dátami",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:33:58+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/744dfc047e4a1b52cb6945a949f4f8e1aaa6cd29",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "f1dfa97"
+   ]
+  },
+  {
+   "sha": "3644f17",
+   "sprava": "Chybové hlášky po slovensky",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:35:19+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/3644f1721856907a2080a2adec9147810e24f181",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "744dfc0"
+   ]
+  },
+  {
+   "sha": "ebee737",
+   "sprava": "Pridaný lokálny server na vývoj",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:35:20+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/ebee7376c55ad99aaf4bb31d15670e64eb8253c2",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "3644f17"
+   ]
+  },
+  {
+   "sha": "ce3b81b",
+   "sprava": "Pridaná konfigurácia pre Vercel",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:35:50+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/ce3b81b3904e73881606964f435ff23858ec35de",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "ebee737"
+   ]
+  },
+  {
+   "sha": "1e5369e",
+   "sprava": "Pridaná kontrola kódu cez GitHub Actions",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:36:02+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/1e5369ea04cbee88c28debde851202d43d8d50dc",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "ce3b81b"
+   ]
+  },
+  {
+   "sha": "b280c0f",
+   "sprava": "Úprava kódu, nové pravidlo v ESLinte, testy zo zdrojákov",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:41:53+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/b280c0f77ecc130aa111ed3d6422dfc4af43ca2e",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "1e5369e"
+   ]
+  },
+  {
+   "sha": "d2d0283",
+   "sprava": "Pridané Chromium, screenshoty, axe a Lighthouse",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:43:31+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/d2d0283c9844aab4d7d89f3b0d251737891599b4",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "b280c0f"
+   ]
+  },
+  {
+   "sha": "9dfbf65",
+   "sprava": "Odstránené DOM typy",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:46:19+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/9dfbf658ffc5e87ac32984f6c3c24a38798e0e41",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "d2d0283"
+   ]
+  },
+  {
+   "sha": "9959473",
+   "sprava": "Pridaný endpoint probe na meranie Chromia",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:46:20+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/9959473197d7daa3ba9748256cb3ba941ac65b60",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "9dfbf65"
+   ]
+  },
+  {
+   "sha": "fb34c6b",
+   "sprava": "Pridaný návod k backendu",
+   "autor": "neear0",
+   "datum": "2026-10-28T02:46:46+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/fb34c6bfd41eaa19f542c143dbe60c19b7bd6fce",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "9959473"
+   ]
+  },
+  {
+   "sha": "6acf99d",
+   "sprava": "Pridaná schéma rubriky",
+   "autor": "neear0",
+   "datum": "2026-10-28T08:11:46+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/6acf99d4e6c10e3141dcfe1f4c76a6878eb2d6ad",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "fb34c6b"
+   ]
+  },
+  {
+   "sha": "48060a1",
+   "sprava": "Pridaná schéma reportu",
+   "autor": "neear0",
+   "datum": "2026-10-28T08:12:14+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/48060a18c81dcdded5934a0ed1bda03c3eac22df",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "6acf99d"
+   ]
+  },
+  {
+   "sha": "cf68b14",
+   "sprava": "Kroky dostávajú rubriku a vracajú výsledky pravidiel",
+   "autor": "neear0",
+   "datum": "2026-10-28T08:13:44+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/cf68b14c7c24a294db4049d89482e3f7f86db772",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "48060a1"
+   ]
+  },
+  {
+   "sha": "c62969e",
+   "sprava": "Pridané ukážkové rubriky a ich načítanie z YAML",
+   "autor": "neear0",
+   "datum": "2026-10-28T08:15:07+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/c62969e1953a2d8ad831705280d4f61cca980872",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "cf68b14"
+   ]
+  },
+  {
+   "sha": "e4f925f",
+   "sprava": "Rubrika odmietne neznáme polia",
+   "autor": "neear0",
+   "datum": "2026-10-28T08:15:45+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/e4f925f23cd30a051ec8170fe0e9b748827614a3",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "c62969e"
+   ]
+  },
+  {
+   "sha": "b30a953",
+   "sprava": "Pridaná JSON Schema rubriky a reportu",
+   "autor": "neear0",
+   "datum": "2026-10-28T08:16:25+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/b30a9536f568f8dd98b559af8e43987d866bf7d0",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "e4f925f"
+   ]
+  },
+  {
+   "sha": "ea729b1",
+   "sprava": "Do návodu k backendu pridané rubriky",
+   "autor": "neear0",
+   "datum": "2026-10-28T08:16:42+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/ea729b1f365d8344e5ae871c94296480e128f3f4",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "b30a953"
+   ]
+  },
+  {
+   "sha": "980b95a",
+   "sprava": "Pridaná zápisnica č. 3",
+   "autor": "neear0",
+   "datum": "2026-11-05T21:26:03+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/980b95a3c237a49495be6a2f2f8c2fd08594d3f4",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "ea729b1"
+   ]
+  },
+  {
+   "sha": "3cb443e",
+   "sprava": "Pridaná zápisnica č. 3",
+   "autor": "neear0",
+   "datum": "2026-11-05T21:29:04+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/3cb443ebb1e4d294288990e02be9283c6a210e3c",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "a03d748"
+   ]
+  },
+  {
+   "sha": "cc3780f",
+   "sprava": "Pridaná schéma hodnotenia od učiteľa",
+   "autor": "neear0",
+   "datum": "2026-11-05T21:37:23+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/cc3780f3dc1f1c9a5a761c4d326ff101ae4e033c",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "980b95a"
+   ]
+  },
+  {
+   "sha": "23fb6ad",
+   "sprava": "Schéma hodnotenia prejde Prettierom",
+   "autor": "neear0",
+   "datum": "2026-11-05T21:40:05+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/23fb6adf605dd2494b3bc56716860e6564662076",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "cc3780f"
+   ]
+  },
+  {
+   "sha": "19816be",
+   "sprava": "Pridané pravidlá a rubrika podľa schémy hodnotenia",
+   "autor": "neear0",
+   "datum": "2026-11-05T21:40:13+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/19816be5123078695a9d8607eaeae45856c969cd",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "23fb6ad"
+   ]
+  },
+  {
+   "sha": "a04d0c3",
+   "sprava": "Súbory Lighthouse sa pribalia z pnpm cesty",
+   "autor": "neear0",
+   "datum": "2026-11-05T22:08:31+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/a04d0c32a3122647ba2bf474e5390ef3254dd226",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "19816be"
+   ]
+  },
+  {
+   "sha": "b3b47db",
+   "sprava": "Pribalené celé jadro a reporty Lighthouse",
+   "autor": "neear0",
+   "datum": "2026-11-05T22:11:52+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/b3b47db54752e0ca795a31429115af170e57398a",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "a04d0c3"
+   ]
+  },
+  {
+   "sha": "c860664",
+   "sprava": "Pribalené balíky, ktoré Lighthouse načítava dynamicky",
+   "autor": "neear0",
+   "datum": "2026-11-05T22:20:19+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/c86066460ca126212a3b775dbf4d866e82ab4c84",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "b3b47db"
+   ]
+  },
+  {
+   "sha": "b936387",
+   "sprava": "Chromium pre Lighthouse beží bez --single-process",
+   "autor": "neear0",
+   "datum": "2026-11-05T22:23:25+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/b9363874a06751980d7c1337599d7607e1bc2245",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "c860664"
+   ]
+  },
+  {
+   "sha": "e679b44",
+   "sprava": "Do návodu pridané výsledky etapy 1 na Verceli",
+   "autor": "neear0",
+   "datum": "2026-11-05T22:25:39+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/e679b448496f01e366c51b63fe26da5fe4cd9558",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "b936387"
+   ]
+  },
+  {
+   "sha": "3b0310b",
+   "sprava": "Pridaný analyzátor so stiahnutím repozitára z GitHubu",
+   "autor": "neear0",
+   "datum": "2026-11-05T22:44:06+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/3b0310bf54597f4523a29f29cb46c90f67d84e74",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "e679b44"
+   ]
+  },
+  {
+   "sha": "9fe6b62",
+   "sprava": "Analyzátor vyhodnocuje statické pravidlá rubriky",
+   "autor": "neear0",
+   "datum": "2026-11-05T22:48:01+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/9fe6b62dbc23eee82b1dcc37e3ef540e4054c04b",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "3b0310b"
+   ]
+  },
+  {
+   "sha": "ed15c20",
+   "sprava": "Testy analyzátora na ukážkovom webovom sídle",
+   "autor": "neear0",
+   "datum": "2026-11-05T22:50:25+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/ed15c2028b9debb944ae5e7e1e6f5c4416d9cfd9",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "9fe6b62"
+   ]
+  },
+  {
+   "sha": "29b008d",
+   "sprava": "Endpoint static používa analyzátor namiesto ukážky",
+   "autor": "neear0",
+   "datum": "2026-11-05T22:52:13+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/29b008dea25c3a5f7e2ae29cd19b5cd6c82935e1",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "ed15c20"
+   ]
+  },
+  {
+   "sha": "d14819b",
+   "sprava": "Správne tvary slov v hláškach validátora",
+   "autor": "neear0",
+   "datum": "2026-11-05T22:53:55+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/d14819b6d2ecbceb69b71c3e7961734cb5ab040e",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "29b008d"
+   ]
+  },
+  {
+   "sha": "9ae8887",
+   "sprava": "Do návodu pridaný krok 1",
+   "autor": "neear0",
+   "datum": "2026-11-05T22:54:05+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/9ae888711536ae187e99768040352f4438c8e891",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "d14819b"
+   ]
+  },
+  {
+   "sha": "737d463",
+   "sprava": "Klient API pre UI aplikácie",
+   "autor": "neear0",
+   "datum": "2026-11-06T02:11:03+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/737d463751870fba9be0df859d9d452b94629ad5",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "9ae8887"
+   ]
+  },
+  {
+   "sha": "2189fd0",
+   "sprava": "Ukážkové odpovede API pre UI",
+   "autor": "neear0",
+   "datum": "2026-11-06T02:11:04+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/2189fd0b5ed0383f6ea3f4a627e9b1d8c0201cf4",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "737d463"
+   ]
+  },
+  {
+   "sha": "8362a53",
+   "sprava": "Návod pre UI aplikácie",
+   "autor": "neear0",
+   "datum": "2026-11-06T02:11:04+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/8362a53e2a2157bf609ac30dbcdd3de58bb7e80a",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "2189fd0"
+   ]
+  },
+  {
+   "sha": "a326838",
+   "sprava": "Opravený zastaraný ignore vzor web/ v ESLint a Prettieri",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-10T20:42:18+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/a326838b4d47ff23a33af2aff941718b416240e6",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "8362a53"
+   ]
+  },
+  {
+   "sha": "ab2beed",
+   "sprava": "Základná kostra SvelteKit aplikácie v apps/web",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-10T20:42:27+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/ab2beed330ccdb340d19783fcdaf86f2de7ad7d7",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "a326838"
+   ]
+  },
+  {
+   "sha": "f7ba297",
+   "sprava": "Načítanie ukážkových rubrík zo rubrics/*.yaml",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-10T20:56:03+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/f7ba297a41ab0b92dabbb7105c19f9b57a61e7a9",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "ab2beed"
+   ]
+  },
+  {
+   "sha": "7c7d02f",
+   "sprava": "Formulár na zadanie repozitára a výber rubriky",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-10T20:57:14+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/7c7d02fd0df4d0147ad9cd8bf7f829c341d6f795",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "f7ba297"
+   ]
+  },
+  {
+   "sha": "5805233",
+   "sprava": "Oprava SSR rozlíšenia workspace balíkov vo Vite",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-10T21:01:01+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/5805233739c4540242e5e83517712a9ed4215d2f",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "7c7d02f"
+   ]
+  },
+  {
+   "sha": "40d0a72",
+   "sprava": "Napojenie formulára na @ooko/client.analyze",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-10T21:04:45+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/40d0a726ced0ac8909fc2c5e7e7f3ed2ed79d8b9",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "5805233"
+   ]
+  },
+  {
+   "sha": "f814f88",
+   "sprava": "Oprava zmienky o Astro na SvelteKit v docs/frontend.md",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-10T21:11:28+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/f814f8825e36ae52bd84191d3c7b9e3c7327f536",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "40d0a72"
+   ]
+  },
+  {
+   "sha": "7d904b2",
+   "sprava": "Základný layout a styling pre apps/web",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-10T21:15:05+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/7d904b28f1fc3c30007c99fe841f9f65e5286f5b",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "f814f88"
+   ]
+  },
+  {
+   "sha": "cdfd527",
+   "sprava": "Pracovný denník: založenie praca.md",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-10T21:18:55+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/cdfd527fe97b211442215fbdcbfba86a38bcb615",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "7d904b2"
+   ]
+  },
+  {
+   "sha": "a1f8c05",
+   "sprava": "Poznámky: dnešné zmeny v praca.md",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-10T21:20:11+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/a1f8c05d9495eb75f042f4f91a008c24c6ad3f1e",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "cdfd527"
+   ]
+  },
+  {
+   "sha": "a81e5bb",
+   "sprava": "Farby pre warning a info nalezy",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-19T12:23:56+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/a81e5bbd1e150ab03e92e8524f5d795317bfdb72",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "a1f8c05"
+   ]
+  },
+  {
+   "sha": "ea10620",
+   "sprava": "Komponent na zoznam nalezov",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-19T12:31:24+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/ea106206ad40fc5b41a570f2fc671fac1aa5435a",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "a81e5bb"
+   ]
+  },
+  {
+   "sha": "71aa502",
+   "sprava": "Komponent na jedno kriterium",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-19T12:32:11+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/71aa502573f98e12e6f436ab91e4bc0dd9aa6e8d",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "ea10620"
+   ]
+  },
+  {
+   "sha": "0cfd676",
+   "sprava": "Komponent na Lighthouse skore",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-19T12:33:30+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/0cfd676bb37d5ed5f212b2c380240130d78c14a1",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "71aa502"
+   ]
+  },
+  {
+   "sha": "a214be5",
+   "sprava": "Komponent na cely report",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-19T12:34:24+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/a214be5dc48130e6c21e8deef5b24ee7ea8e81b8",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "0cfd676"
+   ]
+  },
+  {
+   "sha": "2cc89e6",
+   "sprava": "Napojenie ReportView do stranky",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-19T12:37:06+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/2cc89e669dedbfc6439879664ceecbf46345f638",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend",
+   "rodicia": [
+    "a214be5"
+   ]
+  },
+  {
+   "sha": "cbbe64b",
+   "sprava": "Endpoint runtime spúšťa Chromium namiesto ukážky",
+   "autor": "neear0",
+   "datum": "2026-11-23T20:43:43+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/cbbe64bd4615e8825d0e48115a1480f75a11ea15",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "8362a53"
+   ]
+  },
+  {
+   "sha": "f2a395d",
+   "sprava": "Krok 2 zapisuje do logu trvanie jednotlivých fáz",
+   "autor": "neear0",
+   "datum": "2026-11-23T21:03:30+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/f2a395d0b425be05adc94297fd9f873d8902d3f2",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "cbbe64b"
+   ]
+  },
+  {
+   "sha": "147b060",
+   "sprava": "Chromium na Verceli kreslí bez SwiftShaderu a so same-origin policy",
+   "autor": "neear0",
+   "datum": "2026-11-23T21:10:22+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/147b060bf0e184e78640d924bb7d58d0b4a7b4c0",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "f2a395d"
+   ]
+  },
+  {
+   "sha": "f4811ab",
+   "sprava": "Do návodu pridané merania kroku 2 na Verceli",
+   "autor": "neear0",
+   "datum": "2026-11-23T21:13:16+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/f4811ab0c28e58b648de71cf5bbbe4ef1eebd0a8",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "147b060"
+   ]
+  },
+  {
+   "sha": "be7c562",
+   "sprava": "Krok 3 hodnotí cez AI, aplikácia je za heslom",
+   "autor": "neear0",
+   "datum": "2026-11-23T21:46:34+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/be7c562b3d26a2292b0109c6df7a73286fdabfbf",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "f4811ab"
+   ]
+  },
+  {
+   "sha": "10b2fe1",
+   "sprava": "Pridaný web",
+   "autor": "gama412",
+   "datum": "2026-11-23T22:04:53+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/10b2fe11b9e3f7b5c1872321ab4741eb9dc47834",
+   "avatar": "",
+   "vetva": "testovacia-stranka",
+   "rodicia": []
+  },
+  {
+   "sha": "a2e3cc5",
+   "sprava": "Merge remote-tracking branch 'origin/03-frontend' into deployment",
+   "autor": "neear0",
+   "datum": "2026-11-26T04:08:25+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/a2e3cc5d942e91ee73fe0fb131c18b0a58d279f7",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "deployment",
+   "rodicia": [
+    "be7c562",
+    "2cc89e6"
+   ]
+  },
+  {
+   "sha": "04e9b94",
+   "sprava": "UI sa nasadzuje spolu s API za prihlásením",
+   "autor": "neear0",
+   "datum": "2026-11-26T04:12:37+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/04e9b947819dd7a3f2007622ef624b1652757c0c",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "03-frontend-ai-settings",
+   "rodicia": [
+    "a2e3cc5"
+   ]
+  },
+  {
+   "sha": "a28f38f",
+   "sprava": "AI skúsi záložný model, keď je prvý preťažený",
+   "autor": "neear0",
+   "datum": "2026-11-26T04:23:03+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/a28f38f9a051a9b6d35e8bd921f36e0a48a8e517",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "be7c562"
+   ]
+  },
+  {
+   "sha": "fa73efb",
+   "sprava": "Merge remote-tracking branch 'origin/02-backend' into deployment",
+   "autor": "neear0",
+   "datum": "2026-11-26T04:24:12+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/fa73efbd1289202dfb00037f344ece3aea375245",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "deployment",
+   "rodicia": [
+    "04e9b94",
+    "a28f38f"
+   ]
+  },
+  {
+   "sha": "c567e89",
+   "sprava": "AI čaká na jeden model najviac 90 s, potom skúsi záložný",
+   "autor": "neear0",
+   "datum": "2026-11-26T04:36:17+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/c567e89d3d373a589155824909001788d81324af",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "a28f38f"
+   ]
+  },
+  {
+   "sha": "3b74c72",
+   "sprava": "Merge remote-tracking branch 'origin/02-backend' into deployment",
+   "autor": "neear0",
+   "datum": "2026-11-26T04:36:20+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/3b74c7283deb9d78e6078465aeac3ee868d3af30",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "deployment",
+   "rodicia": [
+    "fa73efb",
+    "c567e89"
+   ]
+  },
+  {
+   "sha": "da7aacb",
+   "sprava": "Pridaná zápisnica č. 4, CI beží aj na vetve deployment",
+   "autor": "neear0",
+   "datum": "2026-11-26T04:46:21+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/da7aacb246657e9e2b008a564d31813f891ad179",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "c567e89"
+   ]
+  },
+  {
+   "sha": "b50f2a6",
+   "sprava": "Pridaná zápisnica č. 4",
+   "autor": "neear0",
+   "datum": "2026-11-26T04:47:00+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/b50f2a6d8afc1c1a7aac81710f9c3f657a73824a",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "3cb443e"
+   ]
+  },
+  {
+   "sha": "43d39e9",
+   "sprava": "Merge remote-tracking branch 'origin/02-backend' into deployment",
+   "autor": "neear0",
+   "datum": "2026-11-26T04:47:08+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/43d39e95787294298a6bb6db6b978d2ed3b59f20",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "deployment",
+   "rodicia": [
+    "3b74c72",
+    "da7aacb"
+   ]
+  },
+  {
+   "sha": "eb29d19",
+   "sprava": "Uloženie nastavení AI do sessionStorage",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-29T16:50:23+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/eb29d1908f485db364d9e14cc9b1f3409f5cf221",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend-ai-settings",
+   "rodicia": [
+    "43d39e9"
+   ]
+  },
+  {
+   "sha": "734203d",
+   "sprava": "Validácia formulára nastavení AI",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-29T16:51:36+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/734203d97da882bc6d8ae50d8551fe3d224baccd",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend-ai-settings",
+   "rodicia": [
+    "eb29d19"
+   ]
+  },
+  {
+   "sha": "ff5769e",
+   "sprava": "Nastavenia AI vo formulári",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-29T17:23:37+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/ff5769e858c5b80a52abb3e8e9ceb629fcdaa3f4",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend-ai-settings",
+   "rodicia": [
+    "734203d"
+   ]
+  },
+  {
+   "sha": "ace10ad",
+   "sprava": "Pomocné funkcie na nahratie vlastnej rubriky",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-29T17:26:44+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/ace10adea392ff2d5f87523f58f2c8309d1ab90d",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend-ai-settings",
+   "rodicia": [
+    "ff5769e"
+   ]
+  },
+  {
+   "sha": "ad69111",
+   "sprava": "Nahratie vlastnej rubriky vo formulári",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-29T17:33:37+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/ad69111cc8b53f78770eb9ba24f0a74a4c6bc3c6",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend-ai-settings",
+   "rodicia": [
+    "ace10ad"
+   ]
+  },
+  {
+   "sha": "21eaea5",
+   "sprava": "Screenshoty v reporte",
+   "autor": "Marián Hollý",
+   "datum": "2026-11-29T18:40:13+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/21eaea592e4bb3aae3bea21fe8f640b40e88f65f",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend-ai-settings",
+   "rodicia": [
+    "ad69111"
+   ]
+  },
+  {
+   "sha": "6688bb4",
+   "sprava": "Delete praca.md",
+   "autor": "Marián Hollý",
+   "datum": "2026-12-01T20:55:01+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/6688bb43840b9388c4d955569f39d1f63ab39721",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend-ai-settings",
+   "rodicia": [
+    "21eaea5"
+   ]
+  },
+  {
+   "sha": "0e63ccb",
+   "sprava": "Pridaná zápisnica č. 5",
+   "autor": "neear0",
+   "datum": "2026-12-03T19:54:17+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/0e63ccbb9cc9ae0e24231868173700e82622ec0a",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "da7aacb"
+   ]
+  },
+  {
+   "sha": "ac5ebd1",
+   "sprava": "Fix prettier formatting in ai_config_form files",
+   "autor": "Marián Hollý",
+   "datum": "2026-12-03T19:54:39+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/ac5ebd1c07aa9fd5ee3828c03ba76d13d2b2daca",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "03-frontend-ai-settings",
+   "rodicia": [
+    "6688bb4"
+   ]
+  },
+  {
+   "sha": "7d8aed5",
+   "sprava": "Zápisnica č. 5: bez termínov, doplnený prompt injection",
+   "autor": "neear0",
+   "datum": "2026-12-03T19:56:25+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/7d8aed521123d480937c3d7245fdd940d0b3d86d",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "02-backend",
+   "rodicia": [
+    "0e63ccb"
+   ]
+  }
+ ]
+}
