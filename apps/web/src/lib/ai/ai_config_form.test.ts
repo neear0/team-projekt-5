@@ -47,7 +47,9 @@ describe('build_ai_config', () => {
 
 describe('draft_from_config', () => {
   it('rozpíše uloženú konfiguráciu do poľí formulára', () => {
-    expect(draft_from_config({ provider: 'google', model: 'gemini-flash', api_key: 'abc' })).toEqual({
+    expect(
+      draft_from_config({ provider: 'google', model: 'gemini-flash', api_key: 'abc' }),
+    ).toEqual({
       provider: 'google',
       model: 'gemini-flash',
       api_key: 'abc',

@@ -31,7 +31,8 @@ export function draft_from_config(config: AiConfig): AiConfigDraft {
   };
 }
 
-export type BuildResult = { success: true; config: AiConfig } | { success: false; issues: string[] };
+export type BuildResult =
+  { success: true; config: AiConfig } | { success: false; issues: string[] };
 
 /** Poskladá `AiConfig` z formulára a overí ho cez Zod, nech chyby zodpovedajú serveru. */
 export function build_ai_config(draft: AiConfigDraft): BuildResult {
