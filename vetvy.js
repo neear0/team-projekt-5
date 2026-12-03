@@ -3,8 +3,8 @@
 const graf = document.getElementById("vetvy-graf");
 const SVG = "http://www.w3.org/2000/svg";
 
-const RIADOK = 34;       // výška jednej vetvy
-const KROK = 14;         // vzdialenosť medzi commitmi
+const RIADOK = 46;       // výška jednej vetvy
+const KROK = 26;         // vzdialenosť medzi commitmi
 const HORE = 30;         // miesto na dátumy
 const DOLE = 12;
 const POPISKY = 210;     // šírka stĺpca s názvami vetiev
@@ -34,6 +34,14 @@ function html(nazov, trieda, text) {
 // Číslo so správnym tvarom slova: 1 commit, 2 commity, 5 commitov.
 function slovo(n, jeden, par, vela) {
     return n + " " + (n === 1 ? jeden : n >= 2 && n <= 4 ? par : vela);
+}
+
+// Avatar autora v tvare pre malý obrázok, "" ak ho nepoznáme.
+function avatarUrl(commit) {
+    if (!commit.avatar) {
+        return "";
+    }
+    return commit.avatar + (commit.avatar.indexOf("?") === -1 ? "?" : "&") + "s=48";
 }
 
 function krajDatum(iso) {
@@ -94,8 +102,13 @@ function vykresli(data) {
         "class": "vetvy-svg", width: sirka, height: vyska, viewBox: "0 0 " + sirka + " " + vyska,
         role: "img",
         "aria-label": "Graf: " + slovo(commity.length, "commit", "commity", "commitov") + " na " + vetvy.length +
-            " vetvách. Rovnaké údaje sú v zozname histórie zmien."
+            " vetvách, pri každom je autor. Rovnaké údaje sú v zozname histórie zmien."
     }, plocha);
+
+    // Okrúhly výrez pre avatary (jeden pre všetky, v pomere k veľkosti obrázka)
+    const defs = prvok("defs", {}, svg);
+    const orez = prvok("clipPath", { id: "vetvy-orez", clipPathUnits: "objectBoundingBox" }, defs);
+    prvok("circle", { cx: 0.5, cy: 0.5, r: 0.5 }, orez);
 
     // Čiary vetiev
     vetvy.forEach(function (v, i) {
@@ -155,10 +168,63 @@ function vykresli(data) {
         nazov.textContent = (jeZlucenie ? "Zlúčenie · " : "") + c.sha + " · " +
             c.sprava.split(String.fromCharCode(10))[0] + "\n" +
             c.autor + " · " + plnyDatum(c.datum) + " · " + c.vetva;
+        const farba = "vetva-" + (riadok[c.vetva] % 8);
+        // Prstenec vo farbe vetvy, zlúčenie má hrubší a väčší
         prvok("circle", {
-            "class": "vetvy-bod vetva-" + (riadok[c.vetva] % 8) + (jeZlucenie ? " vetvy-bod-zlucenie" : ""),
-            cx: p.x, cy: p.y, r: jeZlucenie ? 6.5 : 5
+            "class": "vetvy-prstenec " + farba + (jeZlucenie ? " vetvy-prstenec-zlucenie" : ""),
+            cx: p.x, cy: p.y, r: jeZlucenie ? 13 : 11
         }, odkaz);
+        // Autor: avatar z GitHubu, bez neho písmeno mena
+        prvok("circle", { "class": "vetvy-avatar-pozadie", cx: p.x, cy: p.y, r: 9 }, odkaz);
+        const avatar = avatarUrl(c);
+        if (avatar) {
+            prvok("image", {
+                href: avatar, x: p.x - 9, y: p.y - 9, width: 18, height: 18, "clip-path": "url(#vetvy-orez)"
+            }, odkaz);
+        } else {
+            const pismeno = prvok("text", { "class": "vetvy-iniciala", x: p.x, y: p.y + 4, "text-anchor": "middle" }, odkaz);
+            pismeno.textContent = c.autor.charAt(0).toUpperCase();
+        }
+    });
+
+    // Autori: kto koľko commitov spravil
+    const autori = [];
+    commity.forEach(function (c) {
+        let a = autori.find(function (x) {
+            return x.meno === c.autor;
+        });
+        if (!a) {
+            a = { meno: c.autor, avatar: avatarUrl(c), pocet: 0, vetvy: [] };
+            autori.push(a);
+        }
+        a.pocet++;
+        if (a.vetvy.indexOf(c.vetva) === -1) {
+            a.vetvy.push(c.vetva);
+        }
+    });
+    autori.sort(function (a, b) {
+        return b.pocet - a.pocet;
+    });
+    const zoznamAutorov = html("ul", "vetvy-autori");
+    autori.forEach(function (a) {
+        const li = html("li");
+        if (a.avatar) {
+            const obr = document.createElement("img");
+            obr.className = "git-avatar";
+            obr.src = a.avatar;
+            obr.alt = "";
+            obr.width = 32;
+            obr.height = 32;
+            li.appendChild(obr);
+        } else {
+            li.appendChild(html("span", "git-avatar git-iniciala", a.meno.charAt(0).toUpperCase()));
+        }
+        const telo = html("div", "git-telo");
+        telo.appendChild(html("span", "git-sprava", a.meno));
+        telo.appendChild(html("span", "git-meta", slovo(a.pocet, "commit", "commity", "commitov") +
+            " · " + a.vetvy.join(", ")));
+        li.appendChild(telo);
+        zoznamAutorov.appendChild(li);
     });
 
     // Legenda s odkazmi na vetvy
@@ -177,9 +243,9 @@ function vykresli(data) {
     // Vysvetlivky k zlúčeniam
     const vysvetlivky = html("p", "vetvy-vysvetlivky");
     vysvetlivky.appendChild(html("span", "vetvy-vzorka vetvy-vzorka-bod"));
-    vysvetlivky.appendChild(document.createTextNode("commit   "));
+    vysvetlivky.appendChild(document.createTextNode("commit (v strede avatar autora, prstenec je farba vetvy)   "));
     vysvetlivky.appendChild(html("span", "vetvy-vzorka vetvy-vzorka-zlucenie"));
-    vysvetlivky.appendChild(document.createTextNode("zlúčenie vetvy   "));
+    vysvetlivky.appendChild(document.createTextNode("zlúčenie vetvy (hrubší prstenec)   "));
     vysvetlivky.appendChild(html("span", "vetvy-vzorka vetvy-vzorka-ciara"));
     vysvetlivky.appendChild(document.createTextNode("odkiaľ zlúčenie prišlo"));
 
@@ -190,6 +256,9 @@ function vykresli(data) {
     obal.appendChild(popisky);
     obal.appendChild(plocha);
     graf.appendChild(obal);
+    graf.appendChild(html("h4", "vetvy-podnadpis", "Autori"));
+    graf.appendChild(zoznamAutorov);
+    graf.appendChild(html("h4", "vetvy-podnadpis", "Vetvy"));
     graf.appendChild(legenda);
 
     // Najnovšie commity sú vpravo

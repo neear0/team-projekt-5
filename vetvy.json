@@ -4,9 +4,9 @@
  "vetvy": [
   {
    "nazov": "01-web-setup",
-   "pocet": 14,
+   "pocet": 15,
    "od": "2026-10-27T02:24:35+01:00",
-   "do": "2026-11-26T04:47:00+01:00",
+   "do": "2026-12-03T20:44:32+01:00",
    "url": "https://github.com/neear0/team-projekt-5/tree/01-web-setup"
   },
   {
@@ -43,6 +43,13 @@
    "od": "2026-11-26T04:12:37+01:00",
    "do": "2026-12-03T19:54:39+01:00",
    "url": "https://github.com/neear0/team-projekt-5/tree/03-frontend-ai-settings"
+  },
+  {
+   "nazov": "workflow-vetvy",
+   "pocet": 1,
+   "od": "2026-12-03T20:44:47+01:00",
+   "do": "2026-12-03T20:44:47+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/tree/workflow-vetvy"
   }
  ],
  "commity": [
@@ -912,7 +919,7 @@
    "autor": "gama412",
    "datum": "2026-11-23T22:04:53+01:00",
    "url": "https://github.com/neear0/team-projekt-5/commit/10b2fe11b9e3f7b5c1872321ab4741eb9dc47834",
-   "avatar": "",
+   "avatar": "https://avatars.githubusercontent.com/gama412?v=4",
    "vetva": "testovacia-stranka",
    "rodicia": []
   },
@@ -1147,6 +1154,28 @@
    "rodicia": [
     "0e63ccb"
    ]
+  },
+  {
+   "sha": "09bbdc3",
+   "sprava": "Vývoj: graf všetkých vetiev, commitov a zlúčení okrem mainu",
+   "autor": "neear0",
+   "datum": "2026-12-03T20:44:32+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/09bbdc3b02224c5133b13519b191bc94bd8b58f3",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "b50f2a6"
+   ]
+  },
+  {
+   "sha": "d154077",
+   "sprava": "Workflow vytvára vetvy.json: všetky vetvy a commity okrem mainu",
+   "autor": "neear0",
+   "datum": "2026-12-03T20:44:47+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/d154077fda61bbaff90696e025c03f332476af4a",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "workflow-vetvy",
+   "rodicia": []
   }
  ]
 }

@@ -48,9 +48,13 @@ for (const blok of vypis.split("\x1e")) {
 }
 
 // Avatar z noreply adresy GitHubu: 12345+login@users.noreply.github.com
-function avatar(email) {
+function avatar(email, autor) {
     const m = /^(\d+)\+.+@users\.noreply\.github\.com$/.exec(email);
-    return m ? "https://avatars.githubusercontent.com/u/" + m[1] + "?v=4" : "";
+    if (m) {
+        return "https://avatars.githubusercontent.com/u/" + m[1] + "?v=4";
+    }
+    // Meno bez medzery je zvyčajne GitHub login (gama412), jeho avatar je dostupný aj tak.
+    return /^[A-Za-z0-9-]+$/.test(autor) ? "https://avatars.githubusercontent.com/" + autor + "?v=4" : "";
 }
 
 // Commit patrí do najmenšej vetvy, na ktorej je po prvých rodičoch. Vetva založená z inej
@@ -103,7 +107,7 @@ for (const z of zaznamy.values()) {
         autor: z.autor,
         datum: z.datum,
         url: "https://github.com/" + repo + "/commit/" + z.sha,
-        avatar: avatar(z.email),
+        avatar: avatar(z.email, z.autor),
         vetva: domovskaVetva(z.sha, z.rodicia.length > 1),
         rodicia,
     });
