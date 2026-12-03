@@ -3,6 +3,12 @@
   import type { Screenshot } from '@ooko/contracts';
 
   let { screenshots }: { screenshots: Screenshot[] } = $props();
+
+  function device_label(width: number): string {
+    if (width <= 480) return 'Mobil';
+    if (width <= 1024) return 'Tablet';
+    return 'Desktop';
+  }
 </script>
 
 {#if screenshots.length > 0}
@@ -14,7 +20,7 @@
           alt="Úvodná stránka pri šírke {screenshot.width}px"
           loading="lazy"
         />
-        <figcaption>{screenshot.width}px</figcaption>
+        <figcaption>{device_label(screenshot.width)} · {screenshot.width}px</figcaption>
       </figure>
     {/each}
   </div>

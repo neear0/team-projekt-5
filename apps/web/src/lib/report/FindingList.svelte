@@ -5,9 +5,29 @@
   let { findings, repo_url }: { findings: Finding[]; repo_url: string } = $props();
 
   const severity_label = { error: 'chyba', warning: 'upozornenie', info: 'info' } as const;
+
+  const counts = $derived.by(() => {
+    const result = { error: 0, warning: 0, info: 0 };
+    for (const finding of findings) result[finding.severity]++;
+    return result;
+  });
 </script>
 
 {#if findings.length > 0}
+  {#if findings.length > 1}
+    <div class="summary">
+      {#if counts.error > 0}
+        <span class="badge severity-error">{counts.error}× {severity_label.error}</span>
+      {/if}
+      {#if counts.warning > 0}
+        <span class="badge severity-warning">{counts.warning}× {severity_label.warning}</span>
+      {/if}
+      {#if counts.info > 0}
+        <span class="badge severity-info">{counts.info}× {severity_label.info}</span>
+      {/if}
+    </div>
+  {/if}
+
   <ul class="findings">
     {#each findings as finding, i (i)}
       <li>
@@ -34,6 +54,13 @@
 {/if}
 
 <style>
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
   .findings {
     list-style: none;
     margin: 0;

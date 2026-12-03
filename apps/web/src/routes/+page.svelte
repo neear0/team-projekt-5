@@ -109,7 +109,7 @@
 </script>
 
 <svelte:head>
-  <title>ooko — Analýza repozitára</title>
+  <title>OOKO — Analýza repozitára</title>
 </svelte:head>
 
 <div class="intro">
@@ -198,6 +198,8 @@
 
   .card {
     background: var(--color-surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     padding: var(--space-4);
@@ -227,7 +229,7 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     font-size: 1rem;
-    background: var(--color-surface);
+    background: var(--color-surface-solid);
     color: var(--color-text);
   }
 

@@ -7,15 +7,31 @@
   const score_class = $derived(
     criterion.points >= criterion.max_points ? 'full' : criterion.points <= 0 ? 'zero' : 'partial',
   );
+  const score_icon = $derived(
+    score_class === 'full' ? '✓' : score_class === 'zero' ? '✕' : '~',
+  );
 </script>
 
 <article class="criterion">
   <header>
     <h3>{criterion.title}</h3>
-    <span class="score score-{score_class}">{criterion.points} / {criterion.max_points} b.</span>
+    <span class="score score-{score_class}">
+      <span class="score-icon" aria-hidden="true">{score_icon}</span>
+      {criterion.points} / {criterion.max_points} b.
+    </span>
   </header>
-  <p class="reasoning">{criterion.reasoning}</p>
-  <FindingList findings={criterion.findings} {repo_url} />
+
+  <div class="block">
+    <span class="eyebrow">Dôvodenie AI</span>
+    <p class="reasoning">{criterion.reasoning}</p>
+  </div>
+
+  {#if criterion.findings.length > 0}
+    <div class="block">
+      <span class="eyebrow">Nálezy nástrojov</span>
+      <FindingList findings={criterion.findings} {repo_url} />
+    </div>
+  {/if}
 </article>
 
 <style>
@@ -24,6 +40,8 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     background: var(--color-surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
   }
 
   header {
@@ -38,17 +56,49 @@
     font-size: 1rem;
   }
 
+  .block {
+    margin-bottom: var(--space-3);
+  }
+
+  .block:last-child {
+    margin-bottom: 0;
+  }
+
+  .eyebrow {
+    display: block;
+    margin-bottom: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
   .reasoning {
-    margin: 0 0 var(--space-3);
+    margin: 0;
     color: var(--color-text-muted);
     font-size: 0.9rem;
   }
 
   .score {
     flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     font-size: 0.85rem;
     font-weight: 600;
     white-space: nowrap;
+  }
+
+  .score-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    border: 1px solid currentColor;
   }
 
   .score-full {

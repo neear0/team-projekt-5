@@ -121,6 +121,8 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     background: var(--color-surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
   }
 
   summary {
@@ -150,7 +152,7 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     font-size: 1rem;
-    background: var(--color-surface);
+    background: var(--color-surface-solid);
     color: var(--color-text);
   }
 

@@ -100,7 +100,7 @@
     height: 4.5rem;
     border-radius: 50%;
     border: 3px solid;
-    background: var(--color-surface);
+    background: var(--color-surface-solid);
   }
 
   .score-badge .value {
