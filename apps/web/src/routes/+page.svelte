@@ -109,75 +109,93 @@
 </script>
 
 <svelte:head>
-  <title>ooko</title>
+  <title>ooko — Analýza repozitára</title>
 </svelte:head>
 
-<section class="card">
-  <h1>Analýza repozitára</h1>
-  <form onsubmit={on_submit}>
-    <label>
-      Repozitár na GitHube
-      <input
-        type="url"
-        bind:value={repo_url}
-        placeholder="https://github.com/vlastnik/repo"
-        required
-        disabled={running}
-      />
-    </label>
+<div class="intro">
+  <section class="card">
+    <h1>Analýza repozitára</h1>
+    <form onsubmit={on_submit}>
+      <label>
+        Repozitár na GitHube
+        <input
+          type="url"
+          bind:value={repo_url}
+          placeholder="https://github.com/vlastnik/repo"
+          required
+          disabled={running}
+        />
+      </label>
 
-    <label>
-      Rubrika (zadanie)
-      <select bind:value={rubric_key} disabled={running}>
-        {#each rubric_options as option (option.key)}
-          <option value={option.key}>
-            {option.rubric.title}{option.source === 'custom' ? ' (vlastná)' : ''}
-          </option>
-        {/each}
-      </select>
-    </label>
+      <label>
+        Rubrika (zadanie)
+        <select bind:value={rubric_key} disabled={running}>
+          {#each rubric_options as option (option.key)}
+            <option value={option.key}>
+              {option.rubric.title}{option.source === 'custom' ? ' (vlastná)' : ''}
+            </option>
+          {/each}
+        </select>
+      </label>
 
-    <label>
-      Nahrať vlastnú rubriku (YAML)
-      <input type="file" accept=".yaml,.yml,text/yaml" onchange={on_rubric_file} disabled={running} />
-    </label>
+      <label>
+        Nahrať vlastnú rubriku (YAML)
+        <input
+          type="file"
+          accept=".yaml,.yml,text/yaml"
+          onchange={on_rubric_file}
+          disabled={running}
+        />
+      </label>
 
-    {#if upload_issues}
-      <ul class="issues">
-        {#each upload_issues as issue, i (i)}
-          <li>
-            {issue.path ? `${issue.path}: ` : ''}{issue.message}{issue.line
-              ? ` (riadok ${issue.line})`
-              : ''}
-          </li>
-        {/each}
-      </ul>
-    {/if}
-
-    <AiSettings {server_ai} bind:value={ai_config} />
-
-    <div class="actions">
-      <button type="submit" disabled={running}>Analyzovať</button>
-      {#if running}
-        <button type="button" class="secondary" onclick={on_cancel}>Zrušiť</button>
+      {#if upload_issues}
+        <ul class="issues">
+          {#each upload_issues as issue, i (i)}
+            <li>
+              {issue.path ? `${issue.path}: ` : ''}{issue.message}{issue.line
+                ? ` (riadok ${issue.line})`
+                : ''}
+            </li>
+          {/each}
+        </ul>
       {/if}
-    </div>
-  </form>
-</section>
 
-{#if progress}
-  <p class="banner info" aria-live="polite">{progress}</p>
-{/if}
+      <AiSettings {server_ai} bind:value={ai_config} />
 
-{#if error_message}
-  <p class="banner error">{error_message}</p>
-{/if}
+      <div class="actions">
+        <button type="submit" disabled={running}>Analyzovať</button>
+        {#if running}
+          <button type="button" class="secondary" onclick={on_cancel}>Zrušiť</button>
+        {/if}
+      </div>
+    </form>
+  </section>
+
+  {#if progress}
+    <p class="banner info" aria-live="polite">{progress}</p>
+  {/if}
+
+  {#if error_message}
+    <p class="banner error">{error_message}</p>
+  {/if}
+</div>
 
 {#if analysis}
-  <ReportView {analysis} />
+  <div class="report-wrap">
+    <ReportView {analysis} />
+  </div>
 {/if}
 
 <style>
+  .intro {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .report-wrap {
+    margin-top: var(--space-8);
+  }
+
   .card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
