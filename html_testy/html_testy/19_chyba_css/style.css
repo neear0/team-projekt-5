@@ -1,0 +1,20 @@
+
+:root { color-scheme: light; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #253044; background-color: #f7f9fc; }
+header { padding: 1.3rem; background-color: #203a5b; color: #fff; }
+header a, footer a { color: inherit; }
+header .brand { display: inline-block; }
+header .brand img { width: 70px; height: 42px; vertical-align: middle; }
+nav { margin-top: .7rem; }
+nav a { display: inline-block; padding: .4rem .65rem; font-size: 1rem; font-weight: 600; color: white; }
+nav a.active { background-color: #466b96; border-radius: .35rem; }
+main { max-width: 900px; margin: 1.5rem auto; padding: 1.2rem; background-color: white; }
+section { margin: 1.5rem 0; padding: .6rem; }
+article { margin: 1rem 0; padding: 1rem; border: 1px solid #9daabd; }
+article img { width: 120px; height: 78px; float: right; margin: 0 0 .7rem 1rem; transition: transform .2s ease; }
+
+aside { margin: 1rem 0; padding: .8rem; background-color: #eef3f9; }
+#hodiny { border: 2px solid #8496ad; padding: .7rem; margin: .5rem 0; }
+footer { padding: 1.2rem; background-color: #203a5b; color: #fff; }
+img { max-width: 100%; }
+video { max-width: 100%; }

@@ -1,0 +1,27 @@
+﻿adresar,test,ocakavany_vysledok,typ_kontroly,ocakavana_chyba
+01_spravny_referencny,Platný kompletný projekt bez div,PASS,VALID,Všetky 4 stránky a CSS požiadavky; referenčný projekt
+02_spravny_ina_struktura,Platný projekt s iným usporiadaním obsahu,PASS,VALID,Alternatívne poradie vnútorných sekcií bez div
+03_zakazany_div,Na jednej stránke je div,FAIL,CUSTOM,index.html: nepovolený element div
+04_chyba_doctype,Chýbajúci <!doctype html>,FAIL,VALIDATOR,index.html: chýbajúci deklarovaný HTML5 doctype
+05_chyba_lang,Chýbajúci jazyk dokumentu,FAIL,VALIDATOR,index.html: na html chýba lang; checker môže hlásiť warning
+06_duplicitne_id,Duplicitná hodnota id,FAIL,VALIDATOR,kontakt.html: id hodiny použité dvakrát
+07_vnorene_odkazy,Vnorený a v a,FAIL,VALIDATOR,index.html: vnorený interaktívny prvok a
+08_neplatne_vnorenie,Sekcia vo vnútri p,FAIL,VALIDATOR,produkty.html: section v p je neplatný obsah
+09_chyba_alt,Obrázok bez alt,FAIL,VALIDATOR,produkty.html: img nemá alt
+10_neplatny_atribut,Neznámy atribút na img,FAIL,VALIDATOR,produkty.html: nepovolený atribút moja-volba
+11_neplatny_typ_input,Neplatná hodnota type v input,FAIL,VALIDATOR,"kontakt.html: input type=""telefonik"""
+12_nespravna_tabulka,Priamy td pod table,FAIL,VALIDATOR,produkty.html: td nesmie byť priamym potomkom table
+13_neplatne_vnorenie_zoznamu,li mimo ul/ol,FAIL,VALIDATOR,servis.html: li mimo zoznamu
+14_chybajuci_title,Chýba názov dokumentu,FAIL,VALIDATOR,Všetky 4 HTML stránky: nikde sa nenachádza title.
+15_prazdne_h1,Prázdny nadpis,FAIL,CUSTOM,"index.html: h1 bez textu; závisí od pravidiel kontroly, nie zaručene chyba validátora"
+16_chyba_meta_popis,Chýbajúce meta description,FAIL,CUSTOM,Všetky 4 HTML stránky: nikde sa nenachádza meta description.
+17_chyba_semantiky,Chýbajúci main,FAIL,CUSTOM,Všetky 4 HTML stránky: nikde sa nenachádza main.
+18_chyba_obrazkova_mapa,Chýba obrazová mapa,FAIL,CUSTOM,Celý projekt: nikde sa nenachádza map (ani usemap).
+19_chyba_css,Chýbajúci hover na obrázok,FAIL,CUSTOM,style.css: odstránené article img:hover
+20_chyba_strong,Chýbajúci strong,FAIL,CUSTOM,Všetky 4 HTML stránky: nikde sa nenachádza strong.
+21_chyba_h3,Chýbajúce h3,FAIL,CUSTOM,Všetky 4 HTML stránky: nikde sa nenachádza h3.
+22_chyba_ol,Chýbajúci usporiadaný zoznam,FAIL,CUSTOM,Celý projekt: nikde sa nenachádza ol.
+23_chyba_video,Chýbajúce video,FAIL,CUSTOM,Celý projekt: nikde sa nenachádza video.
+24_chyba_q,Chýbajúci q,FAIL,CUSTOM,Celý projekt: nikde sa nenachádza q.
+25_neplatne_atributy_formulara,Duplikované atribúty id,FAIL,VALIDATOR,kontakt.html: input s dvomi id atribútmi
+26_nespravny_obrazok_mapy,Chybná hodnota shape oblasti mapy,FAIL,VALIDATOR,"index.html: shape=""triangle"" na area"
