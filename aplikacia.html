@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Ooko – Aplikácia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="brand">
+            <div class="logo-placeholder">O</div>
+            <span class="brand-name">Ooko</span>
+        </a>
+        <nav>
+            <a href="index.html">Domov</a>
+            <a href="aplikacia.html" class="active">Aplikácia</a>
+            <a href="vyvoj.html">Vývoj</a>
+            <a href="dokumenty.html">Dokumenty</a>
+            <a href="tim.html">Tím</a>
+        </nav>
+    </header>
+
+    <main class="aplikacia">
+        <div class="hero">
+            <h2>Ako aplikácia funguje</h2>
+            <p class="uvod-podtitul">
+                Od prihlásenia po hotový code review: cesta jedného repozitára cez Ooko, krok za krokom.
+            </p>
+        </div>
+
+        <ol class="tok-prehlad" aria-label="Prehľad krokov">
+            <li><a href="#krok-prihlasenie">Prihlásenie</a></li>
+            <li><a href="#krok-zadanie">Repozitár a rubrika</a></li>
+            <li><a href="#krok-analyza">Analýza</a></li>
+            <li><a href="#krok-vysledok">Výsledok</a></li>
+            <li><a href="#krok-detail">Rady na opravu</a></li>
+        </ol>
+
+        <ol class="tok">
+            <!-- 1. Prihlásenie -->
+            <li class="tok-krok" id="krok-prihlasenie">
+                <div class="tok-text">
+                    <span class="tok-stitok">Krok 1</span>
+                    <h3>Prihlásenie heslom</h3>
+                    <p>
+                        Aplikácia nemá používateľské účty ani databázu. Vstup chráni jedno
+                        spoločné heslo, ktoré učiteľ rozdá svojej skupine (alebo ho dostane od nás).
+                        Nikto tak nemusí zakladať účet a nemíňa sa limit AI modelu cudzími návštevníkmi.
+                    </p>
+                    <ul class="tok-body">
+                        <li>žiadna registrácia, žiadne osobné údaje študentov na našej strane</li>
+                        <li>po prihlásení sa dá kedykoľvek odhlásiť v pravom hornom rohu</li>
+                    </ul>
+                </div>
+                <figure class="tok-obrazok">
+                    <a href="images/project/Screenshot_000.png">
+                        <img src="images/project/Screenshot_000.png" width="919" height="451" loading="lazy"
+                             alt="Prihlasovacia obrazovka aplikácie ooko s jedným poľom Heslo a tlačidlom Prihlásiť sa">
+                    </a>
+                    <figcaption>Prihlasovacia obrazovka: stačí zadať heslo od učiteľa alebo tímu.</figcaption>
+                </figure>
+            </li>
+
+            <!-- 2. Zadanie -->
+            <li class="tok-krok" id="krok-zadanie">
+                <div class="tok-text">
+                    <span class="tok-stitok">Krok 2</span>
+                    <h3>Výber repozitára a rubriky</h3>
+                    <p>
+                        Používateľ vloží odkaz na GitHub repozitár. Môže ukazovať aj na konkrétnu
+                        vetvu alebo priečinok (napr. <code>/tree/testovacia-stranka</code>).
+                        Potom vyberie <strong>rubriku</strong>, teda zadanie, podľa ktorého sa má projekt hodnotiť.
+                    </p>
+                    <p>
+                        Rubrika obsahuje kritériá s bodmi a pravidlami, napríklad „aspoň 3 podstránky“
+                        alebo „efekty na obrázkoch pri nabehnutí myšou“. Vďaka nej AI nehodnotí podľa
+                        všeobecného „dobrého štýlu“, ale presne podľa požiadaviek učiteľa.
+                    </p>
+                    <p class="tok-poznamka">Riadok „AI hodnotenie je zapnuté“ ukazuje, že popri automatických kontrolách sa použije aj jazykový model na serveri.</p>
+                </div>
+                <figure class="tok-obrazok">
+                    <a href="images/project/Screenshot_001.png">
+                        <img src="images/project/Screenshot_001.png" width="663" height="441" loading="lazy"
+                             alt="Formulár Analýza repozitára s vyplnenou adresou GitHub repozitára, vybranou rubrikou Webové sídlo v HTML5 a CSS3 a tlačidlom Analyzovať">
+                    </a>
+                    <figcaption>Formulár analýzy: adresa repozitára, rubrika „Webové sídlo v HTML5 a CSS3“ a tlačidlo Analyzovať.</figcaption>
+                </figure>
+            </li>
+
+            <!-- 3. Analýza -->
+            <li class="tok-krok tok-krok-siroky" id="krok-analyza">
+                <div class="tok-text">
+                    <span class="tok-stitok">Krok 3</span>
+                    <h3>Analýza prebieha v troch fázach</h3>
+                    <p>
+                        Po kliknutí na <em>Analyzovať</em> prehliadač postupne zavolá tri samostatné
+                        serverové funkcie. Každá sa tak zmestí do časového limitu a pri chybe sa
+                        zopakuje iba jedna fáza, nie celá analýza. Modrý pruh priebežne hlási, čo sa práve deje,
+                        a tlačidlom <em>Zrušiť</em> sa dá analýza kedykoľvek zastaviť.
+                    </p>
+                    <ol class="tok-fazy">
+                        <li>
+                            <strong>Statická kontrola</strong>
+                            <span>stiahne kód z GitHubu, zvaliduje HTML a CSS, skontroluje JS a pravidlá rubriky priamo v kóde</span>
+                        </li>
+                        <li>
+                            <strong>Spustenie webu</strong>
+                            <span>otvorí stránku v prehliadači Chromium, urobí screenshoty a zmeria prístupnosť a Lighthouse</span>
+                        </li>
+                        <li>
+                            <strong>AI hodnotenie</strong>
+                            <span>model dostane rubriku, kód, výsledky kontrol a screenshoty a ohodnotí každé kritérium</span>
+                        </li>
+                    </ol>
+                </div>
+                <div class="tok-dvojica">
+                    <figure class="tok-obrazok">
+                        <a href="images/project/Screenshot_002.png">
+                            <img src="images/project/Screenshot_002.png" width="640" height="509" loading="lazy"
+                                 alt="Formulár počas analýzy s neaktívnym tlačidlom Analyzovať, tlačidlom Zrušiť a hlásením Otváram web v prehliadači (screenshoty, prístupnosť, Lighthouse)">
+                        </a>
+                        <figcaption><strong>Fáza 2:</strong> web sa otvára v prehliadači, robia sa screenshoty a meria sa prístupnosť a Lighthouse.</figcaption>
+                    </figure>
+                    <figure class="tok-obrazok">
+                        <a href="images/project/Screenshot_003.png">
+                            <img src="images/project/Screenshot_003.png" width="640" height="509" loading="lazy"
+                                 alt="Formulár počas analýzy s hlásením AI hodnotí kritériá">
+                        </a>
+                        <figcaption><strong>Fáza 3:</strong> AI prechádza kritériá rubriky jedno po druhom.</figcaption>
+                    </figure>
+                </div>
+            </li>
+
+            <!-- 4. Výsledok -->
+            <li class="tok-krok" id="krok-vysledok">
+                <div class="tok-text">
+                    <span class="tok-stitok">Krok 4</span>
+                    <h3>Výsledok: body, súhrn a Lighthouse</h3>
+                    <p>
+                        Na vrchu reportu je názov rubriky a celkové skóre, tu <strong>75,5 zo 100 bodov</strong>.
+                        Pod ním je krátky súhrn od AI: čo sa študentovi podarilo a čo má opraviť
+                        ako prvé, v tomto prípade chýbajúce meta značky a efekty na obrázkoch.
+                    </p>
+                    <p>
+                        Štyri dlaždice ukazujú skóre z Lighthouse: <em>Výkon</em>, <em>Prístupnosť</em>,
+                        <em>Best practices</em> a <em>SEO</em>. Zelená farba znamená dobrý výsledok.
+                    </p>
+                    <p>
+                        Nasledujú časti rubriky (napr. „1. časť: HTML5“, 35,5 z 50 b.) a v nich jednotlivé kritériá.
+                        Pri každom je počet bodov a koľko automatických pravidiel prešlo,
+                        napríklad „Splnené pravidlá: 2 z 2“.
+                    </p>
+                </div>
+                <figure class="tok-obrazok">
+                    <a href="images/project/Screenshot_005.png">
+                        <img src="images/project/Screenshot_005.png" width="629" height="688" loading="lazy"
+                             alt="Report hodnotenia: Webové sídlo v HTML5 a CSS3, 75,5 zo 100 bodov, súhrn od AI, skóre Lighthouse 100, 96, 100 a 90 a prvé kritériá časti HTML5 s plným počtom bodov">
+                    </a>
+                    <figcaption>Hlavička reportu: celkové skóre, súhrn od AI, Lighthouse a prvé kritériá časti HTML5.</figcaption>
+                </figure>
+            </li>
+
+            <!-- 5. Detail -->
+            <li class="tok-krok" id="krok-detail">
+                <div class="tok-text">
+                    <span class="tok-stitok">Krok 5</span>
+                    <h3>Konkrétne rady, kde a čo opraviť</h3>
+                    <p>
+                        Splnené kritériá majú zelené body a krátky komentár, napríklad že CSS je prehľadne
+                        okomentované. Nesplnené kritérium je červené: tu „Efekty na obrázkoch“
+                        dostali <strong>0 z 5 bodov</strong>.
+                    </p>
+                    <p>Každá výhrada označená štítkom <span class="tok-chyba">chyba</span> obsahuje:</p>
+                    <ul class="tok-body">
+                        <li><strong>čo je zle</strong>: obrázok <code>.foto-tim</code> nemá efekt pri nabehnutí myšou,</li>
+                        <li><strong>kde</strong>: odkaz priamo na súbor a riadok, <code>style.css:419</code>,</li>
+                        <li><strong>ako to opraviť</strong>: pridať pravidlo <code>.foto-tim:hover</code> s <code>transform: scale(1.03)</code> a plynulým prechodom.</li>
+                    </ul>
+                    <p class="tok-poznamka">Študent tak nedostane iba známku, ale presný zoznam krokov, ako projekt vylepšiť.</p>
+                </div>
+                <figure class="tok-obrazok">
+                    <a href="images/project/Screenshot_006.png">
+                        <img src="images/project/Screenshot_006.png" width="628" height="819" loading="lazy"
+                             alt="Kritériá časti CSS: okomentované časti, selektory, farby a okraje s plným počtom bodov a kritérium Efekty na obrázkoch s 0 z 5 bodmi, dvoma chybami a odkazom na style.css riadok 419">
+                    </a>
+                    <figcaption>Kritériá časti CSS: štyri splnené a jedno nesplnené s chybami, odkazom na riadok a návrhom opravy.</figcaption>
+                </figure>
+            </li>
+        </ol>
+    </main>
+
+    <footer>
+        <nav>
+            <a href="index.html">Domov</a>
+            <a href="aplikacia.html">Aplikácia</a>
+            <a href="vyvoj.html">Vývoj</a>
+            <a href="dokumenty.html">Dokumenty</a>
+            <a href="tim.html">Tím</a>
+        </nav>
+        <p>&copy; 2026 Ooko</p>
+    </footer>
+
+</body>
+</html>
