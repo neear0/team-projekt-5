@@ -35,7 +35,12 @@
     transition:
       background-color var(--duration-fast) var(--ease-out),
       border-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out);
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .button:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
   }
 
   .md {

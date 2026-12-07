@@ -87,6 +87,10 @@
     color: var(--color-text-muted);
     font-size: var(--text-sm);
     cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
   }
 
   .zone:hover,

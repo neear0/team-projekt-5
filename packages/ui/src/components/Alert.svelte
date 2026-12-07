@@ -9,6 +9,8 @@
   import CircleX from '@lucide/svelte/icons/circle-x';
   import Info from '@lucide/svelte/icons/info';
   import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+  import { fade, fly } from 'svelte/transition';
+  import { motion } from '../motion.ts';
   import Loader from './Loader.svelte';
 
   type Props = {
@@ -24,7 +26,12 @@
   const Icon = $derived(ICONS[status]);
 </script>
 
-<div class="alert {status}" role={status === 'error' ? 'alert' : 'status'}>
+<div
+  class="alert {status}"
+  role={status === 'error' ? 'alert' : 'status'}
+  in:fly={{ y: -6, duration: motion(220) }}
+  out:fade={{ duration: motion(120) }}
+>
   {#if busy}<span class="busy-icon"><Loader size="sm" decorative /></span>{:else}<Icon aria-hidden="true" />{/if}
   <div class="body">
     {#if title}<p class="title">{title}</p>{/if}

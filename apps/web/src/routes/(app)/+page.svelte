@@ -7,7 +7,8 @@
   import { read_rubric_file } from '$lib/rubric_upload.ts';
   import ReportView from '$lib/report/ReportView.svelte';
   import AiSettings from '$lib/ai/AiSettings.svelte';
-  import { Alert, Button, Field, FileInput, Input, Panel, Select } from '@ooko/ui';
+  import { Alert, Button, Field, FileInput, Input, motion, Panel, Select } from '@ooko/ui';
+  import { fly } from 'svelte/transition';
 
   const client = create_client();
 
@@ -182,7 +183,7 @@
 </div>
 
 {#if analysis}
-  <div class="report-wrap">
+  <div class="report-wrap" in:fly={{ y: 16, duration: motion(400) }}>
     <ReportView {analysis} />
   </div>
 {/if}

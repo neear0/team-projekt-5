@@ -7,6 +7,7 @@
   import Monitor from '@lucide/svelte/icons/monitor';
   import Moon from '@lucide/svelte/icons/moon';
   import Sun from '@lucide/svelte/icons/sun';
+  import { with_view_transition } from '../motion.ts';
   import { apply_theme, read_theme, type Theme } from '../theme.ts';
 
   const OPTIONS = [
@@ -33,7 +34,9 @@
         value={option.value}
         bind:group={theme}
         onchange={() => {
-          apply_theme(option.value);
+          with_view_transition(() => {
+            apply_theme(option.value);
+          });
         }}
       />
       <option.icon aria-hidden="true" />
@@ -53,6 +56,10 @@
   }
 
   label {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
     display: grid;
     place-items: center;
     width: 2rem;

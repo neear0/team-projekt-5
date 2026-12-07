@@ -71,6 +71,30 @@ samp {
   background: color-mix(in oklab, var(--color-primary) 22%, transparent);
 }
 
+/* Plynulé rozbalenie <details> tam, kde to prehliadač vie (interpolate-size, ::details-content). */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 250ms var(--ease-out),
+    content-visibility 250ms allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+}
+
+/* Prelínanie pri prechode medzi stránkami a pri zmene témy (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

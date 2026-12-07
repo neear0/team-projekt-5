@@ -5,7 +5,9 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import CircleX from '@lucide/svelte/icons/circle-x';
+  import { slide } from 'svelte/transition';
   import type { FieldControl } from '../field.ts';
+  import { motion } from '../motion.ts';
 
   type Props = {
     label: string;
@@ -35,12 +37,12 @@
   </label>
   {@render children(control)}
   {#if hint}
-    <p class="hint" id={hint_id}>
+    <p class="hint" id={hint_id} transition:slide={{ duration: motion(180) }}>
       {#if typeof hint === 'string'}{hint}{:else}{@render hint()}{/if}
     </p>
   {/if}
   {#if error}
-    <p class="error" id={error_id}>
+    <p class="error" id={error_id} transition:slide={{ duration: motion(180) }}>
       <CircleX aria-hidden="true" />
       <span>{error}</span>
     </p>

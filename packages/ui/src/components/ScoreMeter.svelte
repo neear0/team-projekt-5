@@ -1,5 +1,6 @@
 <!-- Body s maximom, pruh a percento so slovným stavom. Pruh je len doplnok k textu. -->
 <script lang="ts">
+  import { onMount } from 'svelte';
   import {
     SCORE_STATUS_LABELS,
     score_percent,
@@ -18,6 +19,12 @@
 
   const percent = $derived(score_percent(points, max_points));
   const resolved_status = $derived(status ?? score_status(points, max_points));
+
+  /** Pruh sa po zobrazení naplní od nuly (CSS transition na šírke). */
+  let shown = $state(false);
+  onMount(() => {
+    requestAnimationFrame(() => (shown = true));
+  });
 </script>
 
 <div class="meter {size} {resolved_status}">
@@ -26,7 +33,7 @@
     <span class="max">/ {max_points} b.</span>
   </p>
   <div class="track" aria-hidden="true">
-    <div class="fill" style:width="{Math.min(Math.max(percent, 0), 100)}%"></div>
+    <div class="fill" style:width="{shown ? Math.min(Math.max(percent, 0), 100) : 0}%"></div>
   </div>
   <p class="caption">{percent} % · {SCORE_STATUS_LABELS[resolved_status]}</p>
 </div>
@@ -84,7 +91,7 @@
   .fill {
     height: 100%;
     background: currentColor;
-    transition: width 400ms var(--ease-out);
+    transition: width 700ms var(--ease-out);
   }
 
   .success .track {

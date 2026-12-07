@@ -4,7 +4,8 @@
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Alert, Button, Field, Loader, Logo, PasswordInput, ThemeToggle } from '@ooko/ui';
+  import { fade, fly } from 'svelte/transition';
+  import { Button, Field, Loader, Logo, motion, PasswordInput, ThemeToggle } from '@ooko/ui';
   import ArrowRight from '@lucide/svelte/icons/arrow-right';
   import Check from '@lucide/svelte/icons/check';
   import LockKeyhole from '@lucide/svelte/icons/lock-keyhole';
@@ -25,6 +26,8 @@
   let submitting = $state(false);
   let redirecting = $state(false);
   let error_message = $state<string | null>(null);
+  /** Krátke zatrasenie karty pri zlom hesle. */
+  let shake = $state(false);
 
   onMount(() => {
     ready = true;
@@ -56,6 +59,8 @@
         error?: { message?: string };
       } | null;
       error_message = body?.error?.message ?? 'Prihlásenie zlyhalo.';
+      shake = false;
+      requestAnimationFrame(() => (shake = true));
     } catch {
       error_message = 'Server neodpovedá. Skontroluj pripojenie a skús to znova.';
     } finally {
@@ -102,10 +107,11 @@
 
     <div class="card">
       {#if redirecting}
-        <div class="done">
+        <div class="done" in:fade={{ duration: motion(250), delay: motion(120) }}>
           <Loader size="lg" label="Prihlásené. Otváram aplikáciu…" />
         </div>
       {:else}
+        <div class="card-body" class:shake out:fly={{ y: -8, duration: motion(160) }}>
         <div class="card-head">
           <span class="badge"><LockKeyhole aria-hidden="true" /></span>
           <div>
@@ -154,6 +160,7 @@
             alebo člena tímu, ktorý aplikáciu spravuje.
           </p>
         </details>
+        </div>
       {/if}
     </div>
   </main>
@@ -233,6 +240,67 @@
 
     60% {
       transform: translate(2.5px, 1px);
+    }
+  }
+
+  /* Vstup: obsah sa postupne vynorí zdola. */
+  .top,
+  .pitch > :global(*),
+  .card,
+  .foot {
+    animation: rise 600ms var(--ease-out) both;
+  }
+
+  .pitch > :global(:nth-child(1)) {
+    animation-delay: 80ms;
+  }
+
+  .pitch > :global(:nth-child(2)) {
+    animation-delay: 140ms;
+  }
+
+  .pitch > :global(:nth-child(3)) {
+    animation-delay: 200ms;
+  }
+
+  .card {
+    animation-delay: 120ms;
+  }
+
+  .foot {
+    animation-delay: 260ms;
+  }
+
+  .backdrop-eye {
+    animation: appear 1200ms var(--ease-out) both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .shake {
+    animation: shake 380ms var(--ease-out);
+  }
+
+  @keyframes shake {
+    20%,
+    60% {
+      transform: translateX(-6px);
+    }
+
+    40%,
+    80% {
+      transform: translateX(6px);
     }
   }
 
@@ -381,6 +449,15 @@
   .help p {
     margin: var(--space-2) 0 0;
     color: var(--color-text-muted);
+  }
+
+  .card {
+    display: grid;
+  }
+
+  /* Formulár a stav po prihlásení sa prelínajú na tom istom mieste. */
+  .card > * {
+    grid-area: 1 / 1;
   }
 
   .done {
