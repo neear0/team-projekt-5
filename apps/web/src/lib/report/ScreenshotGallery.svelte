@@ -46,7 +46,7 @@
     max-height: 480px;
     object-fit: contain;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     background: var(--color-bg);
   }
 

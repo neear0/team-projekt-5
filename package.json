@@ -7,6 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "pnpm --parallel --filter @ooko/api --filter @ooko/web run dev",
     "build": "pnpm -r --filter \"./packages/**\" run build",
     "typecheck": "tsc -p tsconfig.json && pnpm -r run typecheck",
     "lint": "eslint .",

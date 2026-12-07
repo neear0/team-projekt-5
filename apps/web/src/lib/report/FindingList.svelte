@@ -1,6 +1,7 @@
 <script lang="ts">
   import { github_line_url } from '@ooko/client';
   import type { Finding } from '@ooko/contracts';
+  import { StatusChip } from '@ooko/ui';
 
   let { findings, repo_url }: { findings: Finding[]; repo_url: string } = $props();
 
@@ -17,13 +18,13 @@
   {#if findings.length > 1}
     <div class="summary">
       {#if counts.error > 0}
-        <span class="badge severity-error">{counts.error}× {severity_label.error}</span>
+        <StatusChip status="error">{counts.error}× {severity_label.error}</StatusChip>
       {/if}
       {#if counts.warning > 0}
-        <span class="badge severity-warning">{counts.warning}× {severity_label.warning}</span>
+        <StatusChip status="warning">{counts.warning}× {severity_label.warning}</StatusChip>
       {/if}
       {#if counts.info > 0}
-        <span class="badge severity-info">{counts.info}× {severity_label.info}</span>
+        <StatusChip status="info">{counts.info}× {severity_label.info}</StatusChip>
       {/if}
     </div>
   {/if}
@@ -31,7 +32,7 @@
   <ul class="findings">
     {#each findings as finding, i (i)}
       <li>
-        <span class="badge severity-{finding.severity}">{severity_label[finding.severity]}</span>
+        <StatusChip status={finding.severity}>{severity_label[finding.severity]}</StatusChip>
         <div class="body">
           <p class="message">{finding.message}</p>
           {#if finding.file}
@@ -76,32 +77,6 @@
     align-items: baseline;
   }
 
-  .badge {
-    flex: none;
-    padding: 0.1rem var(--space-2);
-    border-radius: var(--radius);
-    font-size: 0.75rem;
-    border: 1px solid;
-  }
-
-  .severity-error {
-    background: var(--color-error-bg);
-    border-color: var(--color-error-border);
-    color: var(--color-error-text);
-  }
-
-  .severity-warning {
-    background: var(--color-warning-bg);
-    border-color: var(--color-warning-border);
-    color: var(--color-warning-text);
-  }
-
-  .severity-info {
-    background: var(--color-info-bg);
-    border-color: var(--color-info-border);
-    color: var(--color-info-text);
-  }
-
   .body {
     display: flex;
     flex-direction: column;
@@ -113,13 +88,14 @@
   }
 
   .location {
-    font-size: 0.85rem;
-    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    overflow-wrap: anywhere;
   }
 
   .hint {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     color: var(--color-text-muted);
   }
 </style>

@@ -101,6 +101,6 @@ createServer((req, res) => {
 }).listen(PORT, () => {
   console.log(`API beží na http://localhost:${String(PORT)}/api/health`);
   if (process.env.APP_PASSWORD) {
-    console.log(`Prihlásenie: http://localhost:${String(PORT)}/login.html`);
+    console.log('Prihlásenie: http://localhost:5173/login.html (UI z pnpm --filter @ooko/web dev)');
   }
 });

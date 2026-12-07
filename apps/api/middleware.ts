@@ -1,10 +1,13 @@
-// Vercel Routing Middleware: bez prihlásenia pustí iba prihlasovaciu stránku a /api/login,
-// /api/logout, /api/health. Stránky presmeruje na /login.html, API vráti 401.
+// Vercel Routing Middleware: bez prihlásenia pustí iba prihlasovaciu stránku s jej súbormi
+// (/_app/, favicon), /api/login, /api/logout a /api/health. Stránky presmeruje na /login.html, API vráti 401.
 // Funkcie v api/ prihlásenie overujú aj samy (lib/auth.ts), middleware je prvá vrstva.
 import { auth_config, is_authenticated } from './lib/session.ts';
 
 export const config = {
-  matcher: ['/((?!api/login|api/logout|api/health|login[.]html|robots[.]txt|favicon[.]ico).*)'],
+  // /_app/ sú zostavené skripty, štýly a písma UI (bez dát), potrebuje ich aj prihlasovacia stránka.
+  matcher: [
+    '/((?!api/login|api/logout|api/health|login[.]html|_app/|robots[.]txt|favicon[.](?:ico|svg)).*)',
+  ],
 };
 
 function error(status: number, code: string, message: string): Response {

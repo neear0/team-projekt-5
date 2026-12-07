@@ -3,18 +3,14 @@
   import CriterionCard from './CriterionCard.svelte';
   import LighthouseScores from './LighthouseScores.svelte';
   import ScreenshotGallery from './ScreenshotGallery.svelte';
+  import { motion, ScoreMeter } from '@ooko/ui';
+  import { fly } from 'svelte/transition';
 
   let { analysis }: { analysis: Analysis } = $props();
 
   const report = $derived(analysis.report);
   const groups = $derived(group_criteria(report.criteria));
 
-  const score_percent = $derived(
-    report.max_points > 0 ? (report.points / report.max_points) * 100 : 0,
-  );
-  const score_class = $derived(
-    score_percent >= 90 ? 'good' : score_percent >= 50 ? 'average' : 'poor',
-  );
 
   function group_id(i: number): string {
     return `group-${i}`;
@@ -23,10 +19,7 @@
 
 <section class="report">
   <header>
-    <div class="score-badge score-{score_class}">
-      <span class="value">{report.points}</span>
-      <span class="max">/ {report.max_points} b.</span>
-    </div>
+    <ScoreMeter points={report.points} max_points={report.max_points} />
     <div class="heading">
       <h2>{report.rubric.title}</h2>
       {#if report.summary}
@@ -59,7 +52,11 @@
       <ScreenshotGallery screenshots={analysis.runtime.screenshots} />
 
       {#each groups as group, i (i)}
-        <div class="group" id={group_id(i)}>
+        <div
+          class="group"
+          id={group_id(i)}
+          in:fly={{ y: 12, duration: motion(350), delay: motion(150 + i * 70) }}
+        >
           {#if group.title}
             <h3 class="group-title">
               {group.title}
@@ -86,48 +83,17 @@
 
   header {
     display: flex;
-    align-items: center;
-    gap: var(--space-4);
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-4) var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
   }
 
-  .score-badge {
-    flex: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 4.5rem;
-    height: 4.5rem;
-    border-radius: 50%;
-    border: 3px solid;
-    background: var(--color-surface-solid);
+  h2 {
+    font-size: var(--text-xl);
   }
 
-  .score-badge .value {
-    font-size: 1.3rem;
-    font-weight: 700;
-    line-height: 1.1;
-  }
-
-  .score-badge .max {
-    font-size: 0.65rem;
-    color: var(--color-text-muted);
-  }
-
-  .score-good {
-    border-color: var(--color-success-border);
-    color: var(--color-success-text);
-  }
-
-  .score-average {
-    border-color: var(--color-warning-border);
-    color: var(--color-warning-text);
-  }
-
-  .score-poor {
-    border-color: var(--color-error-border);
-    color: var(--color-error-text);
-  }
 
   .heading {
     display: flex;
@@ -138,7 +104,9 @@
 
   .summary {
     margin: 0;
-    color: var(--color-text-muted);
+    max-width: var(--width-prose);
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
   }
 
   .layout {

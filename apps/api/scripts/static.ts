@@ -1,5 +1,5 @@
-// Poskladá statické súbory pre Vercel do static/: public/ (prihlásenie, robots.txt)
-// a zostavené UI z apps/web/build. Spúšťa sa na konci `pnpm run build` v apps/api.
+// Poskladá statické súbory pre Vercel do static/: public/ (robots.txt) a zostavené UI
+// z apps/web/build (aplikácia aj prihlasovacia stránka login.html). Spúšťa sa na konci `pnpm run build` v apps/api.
 import { cpSync, existsSync, rmSync } from 'node:fs';
 
 const out = new URL('../static/', import.meta.url);

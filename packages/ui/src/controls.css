@@ -1,0 +1,70 @@
+/* Spoločný vzhľad textových polí a výberov (Input, PasswordInput, Select). */
+.ui-control {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-base); /* aspoň 16 px, inak iOS pri fokuse priblíži stránku */
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.ui-control::placeholder {
+  color: var(--color-text-muted);
+}
+
+.ui-control:hover:not(:disabled) {
+  border-color: var(--color-text-muted);
+}
+
+.ui-control:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 25%, transparent);
+}
+
+.ui-control[aria-invalid='true'] {
+  border-color: var(--color-error-text);
+}
+
+.ui-control:disabled {
+  background: var(--color-sunken);
+  cursor: not-allowed;
+}
+
+/* Rozbaľovací <summary> so šípkou, ktorá sa pri otvorení plynulo otočí. */
+.ui-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  list-style: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.ui-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ui-summary::after {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.2rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 250ms var(--ease-out);
+}
+
+details[open] > .ui-summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}
