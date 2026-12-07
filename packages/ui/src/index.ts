@@ -9,5 +9,7 @@ export { default as Panel } from './components/Panel.svelte';
 export { default as ScoreMeter } from './components/ScoreMeter.svelte';
 export { default as Select } from './components/Select.svelte';
 export { default as StatusChip } from './components/StatusChip.svelte';
+export { default as ThemeToggle } from './components/ThemeToggle.svelte';
 export type { FieldControl } from './field.ts';
 export * from './status.ts';
+export * from './theme.ts';

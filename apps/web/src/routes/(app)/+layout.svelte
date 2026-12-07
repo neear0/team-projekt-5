@@ -1,6 +1,6 @@
 <!-- Rám aplikácie pre prihlásených: hlavička, obsah a pätička. Prihlásenie má vlastný vzhľad. -->
 <script lang="ts">
-  import { Button, Logo } from '@ooko/ui';
+  import { Button, Logo, ThemeToggle } from '@ooko/ui';
   import BookOpen from '@lucide/svelte/icons/book-open';
   import CodeXml from '@lucide/svelte/icons/code-xml';
   import LogOut from '@lucide/svelte/icons/log-out';
@@ -29,9 +29,10 @@
           <span>O projekte</span>
         </a>
       </nav>
-      <Button variant="ghost" size="sm" onclick={logout}>
+      <ThemeToggle />
+      <Button variant="ghost" size="sm" onclick={logout} aria-label="Odhlásiť sa">
         <LogOut aria-hidden="true" />
-        Odhlásiť sa
+        <span class="action-label">Odhlásiť sa</span>
       </Button>
     </div>
   </header>
@@ -197,12 +198,17 @@
 
   @media (max-width: 760px) {
     .tagline,
-    .nav span {
+    .nav span,
+    .header :global(.action-label) {
       display: none;
     }
 
     .header .inner {
-      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .brand {
+      margin-right: auto;
     }
 
     .footer .inner {

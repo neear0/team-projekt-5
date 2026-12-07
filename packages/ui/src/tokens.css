@@ -2,7 +2,7 @@
  * Dizajnové tokeny OOKO, spoločné pre aplikáciu, web projektu a stiahnuteľný HTML report.
  *
  * Farby sú definované cez light-dark(): téma sa riadi nastavením systému
- * (prefers-color-scheme), bez prepínača. Akcent (--color-primary) označuje len to,
+ * (prefers-color-scheme), kým ju používateľ neprepne (ThemeToggle nastaví data-theme na <html>). Akcent (--color-primary) označuje len to,
  * na čo sa dá kliknúť; stavové farby (success / warning / error) len hodnotenie.
  */
 :root {
@@ -92,4 +92,12 @@
   /* Rozloženie */
   --width-page: 77.5rem; /* 1240 px */
   --width-prose: 66ch;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
