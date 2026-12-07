@@ -8,7 +8,8 @@
     type AiProvider,
   } from './ai_config_form.ts';
   import { clear_ai_config, load_ai_config, save_ai_config } from './key_storage.ts';
-  import { Button, Field, Input, Select } from '@ooko/ui';
+  import { Button, Field, Input, motion, Select } from '@ooko/ui';
+  import { slide } from 'svelte/transition';
 
   let { server_ai, value = $bindable() }: { server_ai: boolean; value: AiConfig } = $props();
 
@@ -67,7 +68,7 @@
 {/snippet}
 
 <details class="settings" bind:open>
-  <summary>{summary_text}</summary>
+  <summary class="ui-summary">{summary_text}</summary>
 
   <div class="fields">
     <Field label="Poskytovateľ AI">
@@ -85,6 +86,7 @@
     </Field>
 
     {#if draft.provider !== 'none' && draft.provider !== 'server'}
+      <div class="provider-fields" transition:slide={{ duration: motion(220) }}>
       <Field label="Model">
         {#snippet children(control)}
           <Input
@@ -114,6 +116,7 @@
           {/snippet}
         </Field>
       {/if}
+      </div>
     {/if}
 
     {#if !result.success}
@@ -152,6 +155,12 @@
     flex-direction: column;
     gap: var(--space-4);
     padding: var(--space-2) var(--space-4) var(--space-4);
+  }
+
+  .provider-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 
   .hint {

@@ -35,3 +35,36 @@
   background: var(--color-sunken);
   cursor: not-allowed;
 }
+
+/* Rozbaľovací <summary> so šípkou, ktorá sa pri otvorení plynulo otočí. */
+.ui-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  list-style: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.ui-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ui-summary::after {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.2rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 250ms var(--ease-out);
+}
+
+details[open] > .ui-summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}

@@ -3,7 +3,8 @@
   import CriterionCard from './CriterionCard.svelte';
   import LighthouseScores from './LighthouseScores.svelte';
   import ScreenshotGallery from './ScreenshotGallery.svelte';
-  import { ScoreMeter } from '@ooko/ui';
+  import { motion, ScoreMeter } from '@ooko/ui';
+  import { fly } from 'svelte/transition';
 
   let { analysis }: { analysis: Analysis } = $props();
 
@@ -51,7 +52,11 @@
       <ScreenshotGallery screenshots={analysis.runtime.screenshots} />
 
       {#each groups as group, i (i)}
-        <div class="group" id={group_id(i)}>
+        <div
+          class="group"
+          id={group_id(i)}
+          in:fly={{ y: 12, duration: motion(350), delay: motion(150 + i * 70) }}
+        >
           {#if group.title}
             <h3 class="group-title">
               {group.title}

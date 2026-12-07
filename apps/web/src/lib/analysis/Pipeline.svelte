@@ -8,6 +8,8 @@
   import FileCode from '@lucide/svelte/icons/file-code';
   import MonitorSmartphone from '@lucide/svelte/icons/monitor-smartphone';
   import Sparkles from '@lucide/svelte/icons/sparkles';
+  import { scale } from 'svelte/transition';
+  import { motion } from '@ooko/ui';
   import { elapsed_seconds, STEPS, type Pipeline } from './pipeline.ts';
 
   let { pipeline }: { pipeline: Pipeline } = $props();
@@ -60,15 +62,19 @@
       <div class="body">
         <div class="head">
           <h3>{info.title}</h3>
-          {#if progress.status === 'running'}
-            <StatusChip status="info">prebieha · {seconds} s</StatusChip>
-          {:else if progress.status === 'done'}
-            <StatusChip status="success">hotové · {seconds} s</StatusChip>
-          {:else if progress.status === 'error'}
-            <StatusChip status="error">zlyhalo</StatusChip>
-          {:else if progress.status === 'cancelled'}
-            <StatusChip status="neutral">zrušené</StatusChip>
-          {/if}
+          {#key progress.status}
+            <span class="chip" in:scale={{ start: 0.85, duration: motion(220) }}>
+              {#if progress.status === 'running'}
+                <StatusChip status="info">prebieha · {seconds} s</StatusChip>
+              {:else if progress.status === 'done'}
+                <StatusChip status="success">hotové · {seconds} s</StatusChip>
+              {:else if progress.status === 'error'}
+                <StatusChip status="error">zlyhalo</StatusChip>
+              {:else if progress.status === 'cancelled'}
+                <StatusChip status="neutral">zrušené</StatusChip>
+              {/if}
+            </span>
+          {/key}
         </div>
         <p>{info.text}</p>
       </div>
@@ -165,6 +171,10 @@
 
   h3 {
     font-size: var(--text-base);
+  }
+
+  .chip {
+    display: inline-flex;
   }
 
   p {

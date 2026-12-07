@@ -140,20 +140,24 @@
           </Field>
 
           <Button type="submit" disabled={!ready || submitting || password === ''}>
-            {#if !ready}
-              Načítavam…
-            {:else if submitting}
-              <Loader size="sm" decorative />
-              Overujem heslo…
-            {:else}
-              Prihlásiť sa
-              <ArrowRight aria-hidden="true" />
-            {/if}
+            {#key !ready ? 'loading' : submitting ? 'submitting' : 'idle'}
+              <span class="button-label" in:fade={{ duration: motion(200) }}>
+                {#if !ready}
+                  Načítavam…
+                {:else if submitting}
+                  <Loader size="sm" decorative />
+                  Overujem heslo…
+                {:else}
+                  Prihlásiť sa
+                  <ArrowRight aria-hidden="true" />
+                {/if}
+              </span>
+            {/key}
           </Button>
         </form>
 
         <details class="help">
-          <summary>Nemáš heslo?</summary>
+          <summary class="ui-summary">Nemáš heslo?</summary>
           <p>
             Heslo je spoločné pre predmet alebo tím. Požiadaj oň učiteľa alebo správcu aplikácie.
           </p>
@@ -340,7 +344,14 @@
     font-size: var(--text-sm);
   }
 
+  .button-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
   .help summary {
+    justify-content: flex-start;
     width: fit-content;
     color: var(--color-primary);
     font-weight: var(--weight-medium);

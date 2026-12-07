@@ -40,6 +40,9 @@ p {
 a {
   color: var(--color-primary);
   text-underline-offset: 0.15em;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 
 a:hover {

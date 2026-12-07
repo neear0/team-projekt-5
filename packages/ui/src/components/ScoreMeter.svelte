@@ -1,6 +1,9 @@
 <!-- Body s maximom, pruh a percento so slovným stavom. Pruh je len doplnok k textu. -->
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { Tween } from 'svelte/motion';
+  import { cubicOut } from 'svelte/easing';
+  import { motion } from '../motion.ts';
   import {
     SCORE_STATUS_LABELS,
     score_percent,
@@ -22,14 +25,19 @@
 
   /** Pruh sa po zobrazení naplní od nuly (CSS transition na šírke). */
   let shown = $state(false);
+  /** Body sa po zobrazení napočítajú od nuly spolu s pruhom. */
+  const counter = new Tween(0, { duration: motion(700), easing: cubicOut });
   onMount(() => {
     requestAnimationFrame(() => (shown = true));
+  });
+  $effect(() => {
+    void counter.set(points);
   });
 </script>
 
 <div class="meter {size} {resolved_status}">
   <p class="value">
-    <span class="points">{points}</span>
+    <span class="points">{Number.isInteger(points) ? Math.round(counter.current) : counter.current.toFixed(1)}</span>
     <span class="max">/ {max_points} b.</span>
   </p>
   <div class="track" aria-hidden="true">

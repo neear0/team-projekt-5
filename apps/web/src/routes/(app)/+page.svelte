@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { fly, slide } from 'svelte/transition';
+  import { fade, fly, slide } from 'svelte/transition';
   import { prefersReducedMotion } from 'svelte/motion';
   import { ApiError, create_client, type Analysis } from '@ooko/client';
   import { max_points, RepoUrl, type AiConfig, type Rubric, type RubricIssue } from '@ooko/contracts';
@@ -174,7 +174,13 @@
     </div>
 
     <div class="steps">
-      <h2 class="steps-title">{running ? 'Priebeh analýzy' : 'Čo sa bude diať'}</h2>
+      <h2 class="steps-title">
+        {#key running}
+          <span in:fade={{ duration: motion(250) }}>
+            {running ? 'Priebeh analýzy' : 'Čo sa bude diať'}
+          </span>
+        {/key}
+      </h2>
       <Pipeline {pipeline} />
     </div>
 
@@ -222,8 +228,9 @@
             {/snippet}
           </Field>
 
-          {#if selected_rubric}
-            <p class="rubric-meta">
+          {#key rubric_key}
+            {#if selected_rubric}
+            <p class="rubric-meta" in:fade={{ duration: motion(250) }}>
               <span class="figure"
                 >{criteria_count(selected_rubric.criteria.length)} · {max_points(selected_rubric)} b.</span
               >
@@ -231,7 +238,8 @@
                 <span class="rubric-desc">{selected_rubric.description}</span>
               {/if}
             </p>
-          {/if}
+            {/if}
+          {/key}
 
           {#if show_upload}
             <div class="upload" transition:slide={{ duration: motion(220) }}>
@@ -248,6 +256,7 @@
             </div>
           {:else}
             <button
+              in:fade={{ duration: motion(200), delay: motion(120) }}
               type="button"
               class="link"
               onclick={() => (show_upload = true)}
@@ -281,15 +290,19 @@
 
         <div class="actions">
           <Button type="submit" disabled={!ready || running}>
-            {#if !ready}
-              Načítavam…
-            {:else if running}
-              <Loader size="sm" decorative />
-              {running_label}
-            {:else}
-              Spustiť analýzu
-              <ArrowRight aria-hidden="true" />
-            {/if}
+            {#key !ready ? 'loading' : running ? running_label : 'idle'}
+              <span class="button-label" in:fade={{ duration: motion(200) }}>
+                {#if !ready}
+                  Načítavam…
+                {:else if running}
+                  <Loader size="sm" decorative />
+                  {running_label}
+                {:else}
+                  Spustiť analýzu
+                  <ArrowRight aria-hidden="true" />
+                {/if}
+              </span>
+            {/key}
           </Button>
           {#if running}
             <span transition:slide={{ axis: 'x', duration: motion(180) }}>
@@ -477,6 +490,12 @@
   .link :global(svg) {
     width: 1rem;
     height: 1rem;
+  }
+
+  .button-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .issues {
