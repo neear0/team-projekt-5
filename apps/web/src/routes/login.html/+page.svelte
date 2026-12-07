@@ -3,12 +3,13 @@
   Výstup buildu je login.html, na ktorý presmeruje middleware aj aplikácia.
 -->
 <script lang="ts">
-  import { Alert, Button, Field, Input, Logo } from '@ooko/ui';
+  import { onMount } from 'svelte';
+  import { Alert, Button, Field, Loader, Logo, PasswordInput, ThemeToggle } from '@ooko/ui';
+  import ArrowRight from '@lucide/svelte/icons/arrow-right';
   import Check from '@lucide/svelte/icons/check';
+  import LockKeyhole from '@lucide/svelte/icons/lock-keyhole';
 
-  let password = $state('');
-  let submitting = $state(false);
-  let error_message = $state<string | null>(null);
+  const PROJECT_URL = 'https://neear0.github.io/team-projekt-5/';
 
   const CHECKS = [
     'Validácia HTML, CSS a JavaScriptu',
@@ -17,17 +18,27 @@
     'Odkaz na súbor a riadok pri každej výhrade',
   ];
 
+  let password = $state('');
+  let caps_lock = $state(false);
+  /** Kým sa nenačíta JavaScript, formulár sa nesmie odoslať (prehliadač by heslo dal do URL). */
+  let ready = $state(false);
+  let submitting = $state(false);
+  let redirecting = $state(false);
+  let error_message = $state<string | null>(null);
+
+  onMount(() => {
+    ready = true;
+  });
+
   /** Presmerovať iba v rámci tejto stránky, nie na cudziu adresu. */
   function target(): string {
-    const next = new URL(
-      new URLSearchParams(location.search).get('next') ?? '/',
-      location.href,
-    );
+    const next = new URL(new URLSearchParams(location.search).get('next') ?? '/', location.href);
     return next.origin === location.origin ? next.pathname + next.search + next.hash : '/';
   }
 
   async function on_submit(event: SubmitEvent) {
     event.preventDefault();
+    if (!ready || submitting) return;
     submitting = true;
     error_message = null;
     try {
@@ -37,6 +48,7 @@
         body: JSON.stringify({ password }),
       });
       if (res.ok) {
+        redirecting = true;
         location.replace(target());
         return;
       }
@@ -44,9 +56,8 @@
         error?: { message?: string };
       } | null;
       error_message = body?.error?.message ?? 'Prihlásenie zlyhalo.';
-      password = '';
     } catch {
-      error_message = 'Server neodpovedá. Skús to znova.';
+      error_message = 'Server neodpovedá. Skontroluj pripojenie a skús to znova.';
     } finally {
       submitting = false;
     }
@@ -58,11 +69,26 @@
   <meta name="robots" content="noindex" />
 </svelte:head>
 
-<div class="page">
-  <aside class="intro">
-    <Logo size="lg" />
-    <div class="pitch">
-      <h1>Kontrola webových projektov podľa rubriky</h1>
+<div class="scene">
+  <svg class="backdrop-eye" viewBox="0 0 32 32" aria-hidden="true">
+    <path
+      d="M2 16C2 16 9 6 16 6C23 6 30 16 30 16C30 16 23 26 16 26C9 26 2 16 2 16Z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="0.35"
+      stroke-linejoin="round"
+    />
+    <circle class="backdrop-pupil" cx="16" cy="16" r="5" fill="currentColor" />
+  </svg>
+
+  <header class="top">
+    <Logo />
+    <ThemeToggle />
+  </header>
+
+  <main class="content">
+    <section class="pitch" aria-labelledby="pitch-title">
+      <h1 id="pitch-title">Kontrola webových projektov podľa rubriky</h1>
       <p class="lead">
         Vlož odkaz na GitHub repozitár, vyber zadanie a dostaneš hodnotenie s bodmi za každé
         kritérium.
@@ -72,65 +98,173 @@
           <li><Check aria-hidden="true" />{check}</li>
         {/each}
       </ul>
-    </div>
-    <p class="meta">Tímový projekt č. 5</p>
-  </aside>
+    </section>
 
-  <main class="form-side">
-    <div class="form-box">
-      <span class="mobile-logo"><Logo /></span>
-      <h2>Prihlásenie</h2>
-      <p class="sub">Aplikácia je chránená spoločným heslom. Dostaneš ho od učiteľa alebo tímu.</p>
+    <div class="card">
+      {#if redirecting}
+        <div class="done">
+          <Loader size="lg" label="Prihlásené. Otváram aplikáciu…" />
+        </div>
+      {:else}
+        <div class="card-head">
+          <span class="badge"><LockKeyhole aria-hidden="true" /></span>
+          <div>
+            <h2>Prihlásenie</h2>
+            <p class="sub">Zadaj spoločné heslo k aplikácii.</p>
+          </div>
+        </div>
 
-      <form onsubmit={on_submit}>
-        <Field label="Heslo">
-          {#snippet children(control)}
-            <Input
-              {...control}
-              type="password"
-              name="password"
-              autocomplete="current-password"
-              required
-              autofocus
-              bind:value={password}
-            />
-          {/snippet}
-        </Field>
+        <form onsubmit={on_submit} novalidate>
+          <Field
+            label="Heslo"
+            hint={caps_lock ? 'Pozor, máš zapnutý Caps Lock.' : undefined}
+            error={error_message}
+          >
+            {#snippet children(control)}
+              <PasswordInput
+                {...control}
+                name="password"
+                autocomplete="current-password"
+                required
+                autofocus
+                bind:value={password}
+                bind:caps_lock
+                oninput={() => (error_message = null)}
+              />
+            {/snippet}
+          </Field>
 
-        {#if error_message}
-          <Alert status="error">{error_message}</Alert>
-        {/if}
+          <Button type="submit" disabled={!ready || submitting || password === ''}>
+            {#if !ready}
+              Načítavam…
+            {:else if submitting}
+              <Loader size="sm" decorative />
+              Overujem heslo…
+            {:else}
+              Prihlásiť sa
+              <ArrowRight aria-hidden="true" />
+            {/if}
+          </Button>
+        </form>
 
-        <Button type="submit" disabled={submitting}>
-          {submitting ? 'Prihlasujem…' : 'Prihlásiť sa'}
-        </Button>
-      </form>
+        <details class="help">
+          <summary>Nemáš heslo?</summary>
+          <p>
+            Heslo je spoločné pre celý predmet alebo tím, účty sa nezakladajú. Požiadaj oň učiteľa
+            alebo člena tímu, ktorý aplikáciu spravuje.
+          </p>
+        </details>
+      {/if}
     </div>
   </main>
+
+  <footer class="foot">
+    <span>Tímový projekt č. 5</span>
+    <a href={PROJECT_URL} target="_blank" rel="noreferrer">Web projektu</a>
+  </footer>
 </div>
 
+{#if error_message}
+  <div class="sr" role="alert">{error_message}</div>
+{/if}
+
 <style>
-  .page {
+  .scene {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr auto;
     min-height: 100dvh;
+    overflow: hidden;
+    background-color: light-dark(#eef1f8, #0b0e16);
+    background-image:
+      radial-gradient(
+        55% 50% at 12% 18%,
+        color-mix(in oklab, var(--color-primary) 26%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        45% 45% at 88% 82%,
+        light-dark(rgb(96 165 250 / 0.3), rgb(37 72 200 / 0.35)),
+        transparent 70%
+      ),
+      radial-gradient(40% 40% at 70% 20%, light-dark(#ffffff, transparent), transparent 70%);
   }
 
-  .intro {
+  /* Jemná mriežka ako milimetrový papier, smerom k okrajom sa stráca. */
+  .scene::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(to right, light-dark(rgb(21 23 28 / 0.06), rgb(255 255 255 / 0.05)) 1px, transparent 1px),
+      linear-gradient(to bottom, light-dark(rgb(21 23 28 / 0.06), rgb(255 255 255 / 0.05)) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 75%);
+  }
+
+  .backdrop-eye {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: -6vw;
+    width: min(70vw, 900px);
+    transform: translateY(-50%);
+    color: color-mix(in oklab, var(--color-primary) 22%, transparent);
+    pointer-events: none;
+  }
+
+  .backdrop-pupil {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: look 14s ease-in-out infinite;
+  }
+
+  @keyframes look {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+
+    30% {
+      transform: translate(-3px, -1px);
+    }
+
+    60% {
+      transform: translate(2.5px, 1px);
+    }
+  }
+
+  .top,
+  .foot,
+  .content {
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding-inline: var(--space-6);
+  }
+
+  .top {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: space-between;
-    gap: var(--space-12);
-    padding: var(--space-12) clamp(var(--space-6), 5vw, var(--space-16));
-    background: var(--color-sunken);
-    border-right: 1px solid var(--color-border);
+    padding-block: var(--space-6);
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    gap: var(--space-16);
+    align-items: center;
+    padding-block: var(--space-8);
   }
 
   .pitch {
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
-    max-width: 30rem;
+    max-width: 32rem;
   }
 
   h1 {
@@ -147,10 +281,8 @@
   .checks {
     list-style: none;
     margin: 0;
-    padding: var(--space-6) 0 0;
-    border-top: 1px solid var(--color-border);
-    display: flex;
-    flex-direction: column;
+    padding: 0;
+    display: grid;
     gap: var(--space-3);
     font-size: var(--text-sm);
   }
@@ -166,28 +298,54 @@
     height: 1.1rem;
     flex: none;
     margin-top: 0.1rem;
+    padding: 2px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--color-primary) 14%, transparent);
     color: var(--color-primary);
+    box-sizing: content-box;
   }
 
-  .meta {
-    margin: 0;
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
+  /* Sklenená karta: priesvitná plocha s rozmazaným pozadím a svetlou hranou. */
+  .card {
+    padding: var(--space-8);
+    border: 1px solid light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.1));
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--color-surface) 68%, transparent);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.08)),
+      0 30px 80px -30px light-dark(rgb(30 50 120 / 0.35), rgb(0 0 0 / 0.7));
   }
 
-  .form-side {
+  @supports not (backdrop-filter: blur(1px)) {
+    .card {
+      background: var(--color-surface);
+    }
+  }
+
+  .card-head {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .badge {
     display: grid;
     place-items: center;
-    padding: var(--space-12) var(--space-6);
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    border-radius: 12px;
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    box-shadow: 0 8px 20px -8px var(--color-primary);
   }
 
-  .form-box {
-    width: 100%;
-    max-width: 22rem;
-  }
-
-  .mobile-logo {
-    display: none;
+  .badge :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   h2 {
@@ -195,7 +353,7 @@
   }
 
   .sub {
-    margin: var(--space-2) 0 var(--space-8);
+    margin: var(--space-1) 0 0;
     font-size: var(--text-sm);
     color: var(--color-text-muted);
   }
@@ -206,23 +364,88 @@
     gap: var(--space-6);
   }
 
-  @media (max-width: 860px) {
-    .page {
-      grid-template-columns: 1fr;
+  .help {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+  }
+
+  .help summary {
+    width: fit-content;
+    color: var(--color-primary);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+
+  .help p {
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-muted);
+  }
+
+  .done {
+    display: grid;
+    place-items: center;
+    min-height: 16rem;
+    text-align: center;
+  }
+
+  .foot {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: space-between;
+    padding-block: var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .foot a {
+    color: inherit;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .content {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: var(--space-8);
+      align-items: start;
     }
 
-    .intro {
+    .pitch {
       display: none;
     }
 
-    .form-side {
-      place-items: start center;
-      padding-top: var(--space-16);
+    .card {
+      width: 100%;
+      max-width: 26rem;
     }
 
-    .mobile-logo {
-      display: block;
-      margin-bottom: var(--space-8);
+    .backdrop-eye {
+      right: auto;
+      left: 50%;
+      width: 140vw;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .top,
+    .foot,
+    .content {
+      padding-inline: var(--space-4);
+    }
+
+    .card {
+      padding: var(--space-6);
     }
   }
 </style>

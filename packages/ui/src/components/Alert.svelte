@@ -1,14 +1,15 @@
 <!--
   Hlásenie v toku stránky. error sa ohlási čítačke hneď (role="alert"), ostatné zdvorilo
-  (role="status"). busy nahradí ikonu točiacim sa kolieskom (napr. priebeh analýzy).
+  (role="status"). busy nahradí ikonu animovaným okom (Loader),
+  napr. pri priebehu analýzy.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import CircleCheck from '@lucide/svelte/icons/circle-check';
   import CircleX from '@lucide/svelte/icons/circle-x';
   import Info from '@lucide/svelte/icons/info';
-  import LoaderCircle from '@lucide/svelte/icons/loader-circle';
   import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+  import Loader from './Loader.svelte';
 
   type Props = {
     status?: 'info' | 'success' | 'warning' | 'error';
@@ -20,11 +21,11 @@
   let { status = 'info', title, busy = false, children }: Props = $props();
 
   const ICONS = { info: Info, success: CircleCheck, warning: TriangleAlert, error: CircleX } as const;
-  const Icon = $derived(busy ? LoaderCircle : ICONS[status]);
+  const Icon = $derived(ICONS[status]);
 </script>
 
-<div class="alert {status}" class:busy role={status === 'error' ? 'alert' : 'status'}>
-  <Icon aria-hidden="true" />
+<div class="alert {status}" role={status === 'error' ? 'alert' : 'status'}>
+  {#if busy}<span class="busy-icon"><Loader size="sm" decorative /></span>{:else}<Icon aria-hidden="true" />{/if}
   <div class="body">
     {#if title}<p class="title">{title}</p>{/if}
     {@render children()}
@@ -49,14 +50,9 @@
     margin-top: 0.05rem;
   }
 
-  .busy > :global(svg) {
-    animation: spin 1s linear infinite;
-  }
-
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
+  .busy-icon {
+    display: flex;
+    flex: none;
   }
 
   .body {
