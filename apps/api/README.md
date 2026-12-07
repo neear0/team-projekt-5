@@ -17,8 +17,8 @@ Tvar požiadaviek a odpovedí je v `packages/contracts`. Chyby majú vždy tvar
 
 ## Prihlásenie
 
-Celý projekt na Verceli (stránky aj API okrem `/api/health`, `/api/login`, `/api/logout`
-a `/login.html`) je iba pre prihlásených. Účty nie sú, je jedno heslo pre všetkých.
+Celý projekt na Verceli (stránky aj API okrem `/api/health`, `/api/login`, `/api/logout`,
+a `/login.html` so súbormi UI v `/_app/`) je iba pre prihlásených. Účty nie sú, je jedno heslo pre všetkých.
 
 | Premenná (Vercel → Settings → Environment Variables) | Na čo |
 |---|---|
@@ -40,7 +40,8 @@ vercel env add GEMINI_MODEL          # napr. aktuálny model Flash z Google AI S
 - **Hádanie hesla:** zlý pokus trvá 1,5 s. Počet pokusov server nepočíta (nemá databázu), preto
   zvoľ dlhé náhodné heslo. Pri útoku sa dá zapnúť Vercel Firewall (rate limit na `/api/login`).
 - **Lokálne** bez `APP_PASSWORD` je všetko otvorené. S ním sa správa ako na Verceli:
-  `APP_PASSWORD=… pnpm --filter @ooko/api dev` a otvoriť `http://localhost:3000/login.html`.
+  `APP_PASSWORD=… pnpm dev` a otvoriť `http://localhost:5173/login.html`. Prihlasovacia
+  stránka je súčasť UI (`apps/web/src/routes/login.html`).
 - **UI aplikácie:** ak bude v tomto Vercel projekte, chráni ho ten istý middleware. Na chybu
   `unauthorized` z API má poslať používateľa na `/login.html?next=<aktuálna adresa>`.
 
@@ -60,7 +61,8 @@ rozšírením podľa nej dopĺňajú polia priamo v súbore rubriky.
 ```bash
 corepack enable pnpm
 pnpm install
-pnpm --filter @ooko/api dev          # http://localhost:3000/api/health
+pnpm dev                             # API na :3000 a UI na :5173 naraz
+pnpm --filter @ooko/api dev          # iba API, http://localhost:3000/api/health
 ```
 
 `/api/runtime` a `/api/probe` potrebujú prehliadač: `BROWSER_CHANNEL=msedge` (alebo `chrome`),
@@ -78,7 +80,7 @@ Nový projekt z GitHub repozitára:
 
 Build (`pnpm run build`) zostaví balíky z `packages/` do `dist/` (funkcie ich importujú
 odtiaľ), potom UI z `apps/web` ako statické stránky a `scripts/static.ts` ich spolu s `public/`
-(prihlásenie) skopíruje do `static/`, ktorý Vercel servíruje. UI a API sú tak na jednej adrese
+skopíruje do `static/`, ktorý Vercel servíruje. UI a API sú tak na jednej adrese
 za tým istým prihlásením.
 
 Projekt na Verceli je `ooko-api` (tím `bc-tp-e`). **Produkčná vetva je `deployment`**: do nej sa

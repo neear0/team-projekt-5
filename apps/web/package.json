@@ -13,6 +13,7 @@
     "typecheck": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
+    "@lucide/svelte": "^1.88.0",
     "@ooko/client": "workspace:*",
     "@ooko/contracts": "workspace:*",
     "@ooko/ui": "workspace:*",

@@ -297,12 +297,8 @@ cd team-projekt-5
 pnpm install
 pnpm exec playwright install chromium     # lokálne sa používa bežné Chromium, na Verceli @sparticuz/chromium
 
-# Web projektu
-pnpm --filter site dev
-
-# Webová aplikácia
-cp apps/web/.env.example apps/web/.env    # GITHUB_TOKEN (voliteľný, zvyšuje limit GitHub API)
-pnpm --filter web dev
+# Webová aplikácia: API na http://localhost:3000 a UI na http://localhost:5173 naraz
+pnpm dev
 
 # Testy a kontroly
 pnpm lint && pnpm check && pnpm test
