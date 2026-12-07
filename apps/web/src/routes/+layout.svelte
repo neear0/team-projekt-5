@@ -1,5 +1,6 @@
 <script lang="ts">
   import '@ooko/ui/index.css';
+  import { Button } from '@ooko/ui';
 
   let { children } = $props();
 
@@ -26,7 +27,7 @@
       <strong>ooko</strong>
     </div>
     <span class="muted">Autonómny agent na kontrolu webových projektov</span>
-    <button type="button" class="logout" onclick={logout}>Odhlásiť sa</button>
+    <Button variant="ghost" size="sm" onclick={logout}>Odhlásiť sa</Button>
   </div>
 </header>
 
@@ -44,18 +45,18 @@
   }
 
   .navbar-inner {
-    max-width: 1120px;
+    max-width: var(--width-page);
     margin: 0 auto;
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-2) var(--space-4);
     display: flex;
     align-items: center;
     gap: var(--space-4);
   }
 
   .shell {
-    max-width: 1120px;
+    max-width: var(--width-page);
     margin: 0 auto;
-    padding: var(--space-6) var(--space-4) var(--space-8);
+    padding: var(--space-8) var(--space-4) var(--space-16);
   }
 
   .logo {
@@ -74,7 +75,8 @@
 
   .logo strong {
     color: var(--color-text);
-    font-size: 1.1rem;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
@@ -83,29 +85,12 @@
     flex: 1;
     min-width: 0;
     color: var(--color-text-muted);
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .logout {
-    flex: none;
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid transparent;
-    border-radius: var(--radius);
-    background: none;
-    color: var(--color-text-muted);
-    font: inherit;
-    font-size: 0.85rem;
-    cursor: pointer;
-  }
-
-  .logout:hover {
-    background: var(--color-bg);
-    border-color: var(--color-border);
-    color: var(--color-text);
-  }
 
   @media (max-width: 640px) {
     .muted {

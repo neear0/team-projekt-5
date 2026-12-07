@@ -7,6 +7,7 @@
   import { read_rubric_file } from '$lib/rubric_upload.ts';
   import ReportView from '$lib/report/ReportView.svelte';
   import AiSettings from '$lib/ai/AiSettings.svelte';
+  import { Alert, Button, Field, FileInput, Input, Panel, Select } from '@ooko/ui';
 
   const client = create_client();
 
@@ -43,13 +44,8 @@
     location.href = `/login.html?next=${encodeURIComponent(location.pathname)}`;
   }
 
-  async function on_rubric_file(event: Event) {
-    const input = event.currentTarget as HTMLInputElement;
-    const file = input.files?.[0];
-    if (!file) return;
-
+  async function on_rubric_file(file: File) {
     const result = await read_rubric_file(file);
-    input.value = '';
 
     if (!result.success) {
       upload_issues = result.issues;
@@ -113,70 +109,75 @@
 </svelte:head>
 
 <div class="intro">
-  <section class="card">
-    <h1>Analýza repozitára</h1>
+  <Panel title="Analýza repozitára" heading_level={1}>
     <form onsubmit={on_submit}>
-      <label>
-        Repozitár na GitHube
-        <input
-          type="url"
-          bind:value={repo_url}
-          placeholder="https://github.com/vlastnik/repo"
-          required
-          disabled={running}
-        />
-      </label>
+      <Field label="Repozitár na GitHube">
+        {#snippet children(control)}
+          <Input
+            {...control}
+            type="url"
+            bind:value={repo_url}
+            placeholder="https://github.com/vlastnik/repo"
+            required
+            disabled={running}
+          />
+        {/snippet}
+      </Field>
 
-      <label>
-        Rubrika (zadanie)
-        <select bind:value={rubric_key} disabled={running}>
-          {#each rubric_options as option (option.key)}
-            <option value={option.key}>
-              {option.rubric.title}{option.source === 'custom' ? ' (vlastná)' : ''}
-            </option>
-          {/each}
-        </select>
-      </label>
+      <Field label="Rubrika (zadanie)">
+        {#snippet children(control)}
+          <Select {...control} bind:value={rubric_key} disabled={running}>
+            {#each rubric_options as option (option.key)}
+              <option value={option.key}>
+                {option.rubric.title}{option.source === 'custom' ? ' (vlastná)' : ''}
+              </option>
+            {/each}
+          </Select>
+        {/snippet}
+      </Field>
 
-      <label>
-        Nahrať vlastnú rubriku (YAML)
-        <input
-          type="file"
-          accept=".yaml,.yml,text/yaml"
-          onchange={on_rubric_file}
-          disabled={running}
-        />
-      </label>
+      <Field label="Vlastná rubrika (YAML)" optional>
+        {#snippet children(control)}
+          <FileInput
+            {...control}
+            accept=".yaml,.yml,text/yaml"
+            onfile={on_rubric_file}
+            disabled={running}
+          />
+        {/snippet}
+      </Field>
 
       {#if upload_issues}
-        <ul class="issues">
-          {#each upload_issues as issue, i (i)}
-            <li>
-              {issue.path ? `${issue.path}: ` : ''}{issue.message}{issue.line
-                ? ` (riadok ${issue.line})`
-                : ''}
-            </li>
-          {/each}
-        </ul>
+        <Alert status="error" title="Rubriku sa nepodarilo načítať">
+          <ul class="issues">
+            {#each upload_issues as issue, i (i)}
+              <li>
+                {issue.path ? `${issue.path}: ` : ''}{issue.message}{issue.line
+                  ? ` (riadok ${issue.line})`
+                  : ''}
+              </li>
+            {/each}
+          </ul>
+        </Alert>
       {/if}
 
       <AiSettings {server_ai} bind:value={ai_config} />
 
       <div class="actions">
-        <button type="submit" disabled={running}>Analyzovať</button>
+        <Button type="submit" disabled={running}>Analyzovať</Button>
         {#if running}
-          <button type="button" class="secondary" onclick={on_cancel}>Zrušiť</button>
+          <Button variant="secondary" onclick={on_cancel}>Zrušiť</Button>
         {/if}
       </div>
     </form>
-  </section>
+  </Panel>
 
   {#if progress}
-    <p class="banner info" aria-live="polite">{progress}</p>
+    <Alert busy>{progress}</Alert>
   {/if}
 
   {#if error_message}
-    <p class="banner error">{error_message}</p>
+    <Alert status="error">{error_message}</Alert>
   {/if}
 </div>
 
@@ -190,95 +191,27 @@
   .intro {
     max-width: 640px;
     margin: 0 auto;
-  }
-
-  .report-wrap {
-    margin-top: var(--space-8);
-  }
-
-  .card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: var(--space-4);
-  }
-
-  .card h1 {
-    font-size: 1.25rem;
-    margin-bottom: var(--space-4);
-  }
-
-  form {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
   }
 
-  label {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    font-size: 0.9rem;
+  .report-wrap {
+    margin-top: var(--space-12);
   }
 
-  input,
-  select {
-    padding: var(--space-2);
-    border: 1px solid var(--color-border-control);
-    border-radius: var(--radius);
-    font-size: 1rem;
-    background: var(--color-surface);
-    color: var(--color-text);
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
   }
 
   .issues {
-    margin: 0;
     padding-left: var(--space-4);
-    font-size: 0.85rem;
-    color: var(--color-error-text);
   }
 
   .actions {
     display: flex;
     gap: var(--space-3);
-  }
-
-  button {
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--color-primary);
-    border-radius: var(--radius);
-    background: var(--color-primary);
-    color: var(--color-primary-contrast);
-    font-size: 1rem;
-    cursor: pointer;
-  }
-
-  button.secondary {
-    background: transparent;
-    color: var(--color-primary);
-  }
-
-  button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  .banner {
-    margin-top: var(--space-4);
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius);
-    border: 1px solid;
-  }
-
-  .banner.error {
-    background: var(--color-error-bg);
-    border-color: var(--color-error-border);
-    color: var(--color-error-text);
-  }
-
-  .banner.info {
-    background: var(--color-info-bg);
-    border-color: var(--color-info-border);
-    color: var(--color-info-text);
   }
 </style>
