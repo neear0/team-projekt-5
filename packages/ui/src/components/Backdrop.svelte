@@ -29,16 +29,16 @@
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    background-color: light-dark(#eef1f8, #0b0e16);
+    background-color: light-dark(#f3f5fa, #0c0f17);
     background-image:
       radial-gradient(
         55% 50% at 12% 18%,
-        color-mix(in oklab, var(--color-primary) 26%, transparent),
+        color-mix(in oklab, var(--color-primary) 16%, transparent),
         transparent 70%
       ),
       radial-gradient(
         45% 45% at 88% 82%,
-        light-dark(rgb(96 165 250 / 0.3), rgb(37 72 200 / 0.35)),
+        light-dark(rgb(96 165 250 / 0.2), rgb(37 72 200 / 0.24)),
         transparent 70%
       ),
       radial-gradient(40% 40% at 70% 20%, light-dark(#ffffff, transparent), transparent 70%);
@@ -52,15 +52,15 @@
     background-image:
       linear-gradient(
         to right,
-        light-dark(rgb(21 23 28 / 0.06), rgb(255 255 255 / 0.05)) 1px,
+        light-dark(rgb(21 23 28 / 0.04), rgb(255 255 255 / 0.035)) 1px,
         transparent 1px
       ),
       linear-gradient(
         to bottom,
-        light-dark(rgb(21 23 28 / 0.06), rgb(255 255 255 / 0.05)) 1px,
+        light-dark(rgb(21 23 28 / 0.04), rgb(255 255 255 / 0.035)) 1px,
         transparent 1px
       );
-    background-size: 40px 40px;
+    background-size: 48px 48px;
     mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 75%);
   }
 
@@ -68,7 +68,7 @@
     position: absolute;
     top: 50%;
     width: min(70vw, 900px);
-    color: color-mix(in oklab, var(--color-primary) 22%, transparent);
+    color: color-mix(in oklab, var(--color-primary) 13%, transparent);
     transform: translateY(-50%);
     animation: appear 1200ms var(--ease-out) both;
   }
@@ -84,7 +84,7 @@
   .pupil {
     transform-box: fill-box;
     transform-origin: center;
-    animation: look 14s ease-in-out infinite;
+    animation: look 20s ease-in-out infinite;
   }
 
   @keyframes look {

@@ -79,8 +79,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2) var(--space-3);
-    min-height: 2.75rem;
-    padding: var(--space-3) var(--space-4);
+    min-height: 3rem;
+    padding: var(--space-4);
     border: 1px dashed var(--color-border-control);
     border-radius: var(--radius);
     background: var(--color-surface);

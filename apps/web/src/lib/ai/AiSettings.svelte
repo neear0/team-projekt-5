@@ -120,7 +120,7 @@
       <p class="error">{result.issues.join(' ')}</p>
     {/if}
 
-    <p class="hint">Kľúč zostáva iba v tejto karte prehliadača.</p>
+    <p class="hint">Kľúč sa ukladá iba v tejto karte prehliadača.</p>
 
     <div>
       <Button variant="ghost" size="sm" onclick={reset}>Zrušiť nastavenia AI</Button>

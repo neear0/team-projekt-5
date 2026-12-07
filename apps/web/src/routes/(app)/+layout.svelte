@@ -22,6 +22,7 @@
       <a class="brand" href="/" aria-label="OOKO, nová analýza">
         <Logo />
       </a>
+      <span class="tagline">Kontrola webových projektov podľa rubriky</span>
       <nav class="nav" aria-label="Odkazy">
         <a href={PROJECT_URL} target="_blank" rel="noreferrer">
           <BookOpen aria-hidden="true" />
@@ -42,8 +43,17 @@
 
   <footer class="footer">
     <div class="inner">
-      <Logo size="sm" />
-      <span class="credit">Tímový projekt č. 5</span>
+      <div class="about">
+        <Logo size="sm" />
+        <p>
+          Hodnotí HTML, CSS a JavaScript projekty podľa rubriky učiteľa: validátory, Lighthouse
+          a AI. Tímový projekt č. 5.
+        </p>
+      </div>
+      <p class="privacy">
+        Server nič neukladá: kód sa stiahne len na analýzu a report aj kľúč k AI zostanú
+        v prehliadači.
+      </p>
       <ul class="links">
         <li><a href={PROJECT_URL} target="_blank" rel="noreferrer">Web projektu</a></li>
         <li>
@@ -67,7 +77,7 @@
   .inner {
     max-width: var(--width-page);
     margin: 0 auto;
-    padding-inline: var(--space-6);
+    padding-inline: clamp(var(--space-4), 4vw, var(--space-12));
   }
 
   .header {
@@ -82,16 +92,27 @@
     display: flex;
     align-items: center;
     gap: var(--space-4);
-    min-height: 3.5rem;
+    min-height: 4rem;
   }
 
   .brand {
-    margin-right: auto;
     display: inline-flex;
     padding: var(--space-1);
     margin-left: calc(-1 * var(--space-1));
     border-radius: var(--radius);
     text-decoration: none;
+  }
+
+  .tagline {
+    flex: 1;
+    min-width: 0;
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .nav a {
@@ -133,15 +154,22 @@
   }
 
   .footer .inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3) var(--space-4);
-    padding-block: var(--space-6);
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) auto;
+    gap: var(--space-8) var(--space-12);
+    align-items: start;
+    padding-block: var(--space-12);
   }
 
-  .credit {
-    margin-right: auto;
+  .footer p {
+    margin: 0;
+    max-width: 48ch;
+  }
+
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
   }
 
   .links {
@@ -149,7 +177,8 @@
     margin: 0;
     padding: 0;
     display: flex;
-    gap: var(--space-6);
+    flex-direction: column;
+    gap: var(--space-2);
   }
 
   .links a {
@@ -166,6 +195,7 @@
   }
 
   @media (max-width: 760px) {
+    .tagline,
     .nav span,
     .header :global(.action-label) {
       display: none;
@@ -173,6 +203,14 @@
 
     .header .inner {
       gap: var(--space-2);
+    }
+
+    .brand {
+      margin-right: auto;
+    }
+
+    .footer .inner {
+      grid-template-columns: 1fr;
     }
   }
 

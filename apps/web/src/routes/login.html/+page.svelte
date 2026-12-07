@@ -21,7 +21,12 @@
 
   const PROJECT_URL = 'https://neear0.github.io/team-projekt-5/';
 
-  const CHECKS = ['Validácia HTML, CSS a JS', 'Prístupnosť a výkon', 'Hodnotenie s AI'];
+  const CHECKS = [
+    'Validácia HTML, CSS a JavaScriptu',
+    'Prístupnosť a výkon (axe-core, Lighthouse)',
+    'Hodnotenie kritérií pomocou AI',
+    'Odkaz na súbor a riadok pri výhradách',
+  ];
 
   let password = $state('');
   let caps_lock = $state(false);
@@ -89,6 +94,9 @@
   <main class="content">
     <section class="pitch" aria-labelledby="pitch-title">
       <h1 id="pitch-title">Kontrola webových projektov podľa rubriky</h1>
+      <p class="lead">
+        Vlož repozitár, vyber zadanie a dostaneš body za každé kritérium.
+      </p>
       <ul class="checks">
         {#each CHECKS as check (check)}
           <li><Check aria-hidden="true" />{check}</li>
@@ -105,7 +113,10 @@
         <div class="card-body" class:shake out:fly={{ y: -8, duration: motion(160) }}>
         <div class="card-head">
           <span class="ui-badge"><LockKeyhole aria-hidden="true" /></span>
-          <h2>Prihlásenie</h2>
+          <div>
+            <h2>Prihlásenie</h2>
+            <p class="sub">Zadaj spoločné heslo k aplikácii.</p>
+          </div>
         </div>
 
         <form onsubmit={on_submit} novalidate>
@@ -143,7 +154,9 @@
 
         <details class="help">
           <summary>Nemáš heslo?</summary>
-          <p>Požiadaj o heslo učiteľa alebo tím.</p>
+          <p>
+            Heslo je spoločné pre predmet alebo tím. Požiadaj oň učiteľa alebo správcu aplikácie.
+          </p>
         </details>
         </div>
       {/if}
@@ -229,20 +242,20 @@
     width: 100%;
     max-width: 72rem;
     margin: 0 auto;
-    padding-inline: var(--space-6);
+    padding-inline: clamp(var(--space-4), 4vw, var(--space-12));
   }
 
   .top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-block: var(--space-6);
+    padding-block: var(--space-8);
   }
 
   .content {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-    gap: var(--space-16);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    gap: clamp(var(--space-12), 8vw, var(--space-24));
     align-items: center;
     padding-block: var(--space-8);
   }
@@ -250,21 +263,28 @@
   .pitch {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
-    max-width: 32rem;
+    gap: var(--space-8);
+    max-width: 30rem;
   }
 
   h1 {
     font-size: var(--text-2xl);
+    font-weight: var(--weight-medium);
   }
 
+  .lead {
+    margin: 0;
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-muted);
+  }
 
   .checks {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-4);
     font-size: var(--text-sm);
   }
 
@@ -287,30 +307,35 @@
   }
 
   .card {
-    padding: var(--space-8);
+    padding: clamp(var(--space-8), 4vw, var(--space-12));
   }
 
   .card-head {
     display: flex;
     gap: var(--space-4);
     align-items: center;
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-10);
   }
 
   h2 {
     font-size: var(--text-xl);
   }
 
+  .sub {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
 
   form {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    gap: var(--space-8);
   }
 
   .help {
-    margin-top: var(--space-6);
-    padding-top: var(--space-4);
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
     border-top: 1px solid var(--color-border);
     font-size: var(--text-sm);
   }

@@ -54,6 +54,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
+    line-height: var(--leading-normal);
   }
 
   label {

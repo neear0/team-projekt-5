@@ -44,8 +44,8 @@
   }
 
   .md {
-    min-height: 2.75rem;
-    padding: 0 var(--space-4);
+    min-height: 3rem;
+    padding: 0 var(--space-6);
     font-size: var(--text-base);
   }
 

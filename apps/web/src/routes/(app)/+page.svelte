@@ -17,6 +17,7 @@
   } from '@ooko/ui';
   import ArrowRight from '@lucide/svelte/icons/arrow-right';
   import FileUp from '@lucide/svelte/icons/file-up';
+  import ScanSearch from '@lucide/svelte/icons/scan-search';
   import { rubrics } from '$lib/rubrics.ts';
   import { to_rubric_options } from '$lib/rubric_options.ts';
   import { read_rubric_file } from '$lib/rubric_upload.ts';
@@ -166,15 +167,32 @@
   <div class="hero-grid">
     <div class="intro">
       <h1>Ohodnoť webový projekt podľa rubriky</h1>
+      <p class="lead">
+        Vlož odkaz na GitHub repozitár a vyber zadanie. OOKO skontroluje kód, otvorí web
+        a pridelí body za každé kritérium.
+      </p>
     </div>
 
     <div class="steps">
+      <h2 class="steps-title">{running ? 'Priebeh analýzy' : 'Čo sa bude diať'}</h2>
       <Pipeline {pipeline} />
     </div>
 
     <div class="card ui-glass">
+      <div class="card-head">
+        <span class="ui-badge"><ScanSearch aria-hidden="true" /></span>
+        <div>
+          <h2>Nová analýza</h2>
+          <p class="sub">Repozitár, zadanie a voliteľne AI.</p>
+        </div>
+      </div>
+
       <form onsubmit={on_submit} novalidate>
-        <Field label="Repozitár na GitHube" error={repo_error}>
+        <Field
+          label="Repozitár na GitHube"
+          hint="Aj priečinok: …/tree/vetva/priecinok"
+          error={repo_error}
+        >
           {#snippet children(control)}
             <Input
               {...control}
@@ -209,6 +227,9 @@
               <span class="figure"
                 >{criteria_count(selected_rubric.criteria.length)} · {max_points(selected_rubric)} b.</span
               >
+              {#if selected_rubric.description}
+                <span class="rubric-desc">{selected_rubric.description}</span>
+              {/if}
             </p>
           {/if}
 
@@ -306,18 +327,18 @@
       'intro card'
       'steps card';
     grid-template-rows: auto 1fr;
-    gap: var(--space-8) var(--space-16);
+    gap: var(--space-12) clamp(var(--space-12), 8vw, var(--space-24));
     max-width: var(--width-page);
     margin: 0 auto;
-    padding: var(--space-16) var(--space-6);
+    padding: clamp(var(--space-16), 10vw, var(--space-24)) clamp(var(--space-4), 4vw, var(--space-12));
   }
 
   .intro {
     grid-area: intro;
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    max-width: 34rem;
+    gap: var(--space-6);
+    max-width: 32rem;
   }
 
   .steps {
@@ -329,7 +350,7 @@
   .card {
     grid-area: card;
     align-self: start;
-    padding: var(--space-8);
+    padding: clamp(var(--space-8), 4vw, var(--space-12));
   }
 
   /* Vstup: obsah sa postupne vynorí zdola, rovnako ako na prihlásení. */
@@ -356,17 +377,46 @@
 
   h1 {
     font-size: var(--text-2xl);
+    font-weight: var(--weight-medium);
   }
 
+  .lead {
+    margin: 0;
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-muted);
+  }
 
+  .steps-title {
+    margin-bottom: var(--space-8);
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0;
+  }
 
+  .card-head {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    margin-bottom: var(--space-10);
+  }
 
+  .card-head h2 {
+    font-size: var(--text-xl);
+  }
 
+  .sub {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
 
   form {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    gap: var(--space-8);
   }
 
   .rubric {
@@ -376,6 +426,9 @@
   }
 
   .rubric-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
     margin: 0;
     font-size: var(--text-xs);
     color: var(--color-text-muted);
@@ -387,6 +440,13 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .rubric-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 
   .link {
     display: inline-flex;
@@ -435,7 +495,7 @@
   .report {
     max-width: var(--width-page);
     margin: 0 auto;
-    padding: var(--space-12) var(--space-6) var(--space-16);
+    padding: var(--space-16) clamp(var(--space-4), 4vw, var(--space-12)) var(--space-24);
     scroll-margin-top: 4rem;
   }
 
@@ -447,8 +507,8 @@
         'card'
         'steps';
       grid-template-rows: auto;
-      gap: var(--space-8);
-      padding-block: var(--space-12);
+      gap: var(--space-12);
+      padding-block: var(--space-16);
     }
 
     .intro,
