@@ -1,6 +1,5 @@
 <!--
-  Tri kroky analýzy ako časová os. Pred spustením vysvetľujú, čo sa bude diať,
-  počas analýzy ukazujú priebeh a čas každého kroku.
+  Tri kroky analýzy ako časová os. Počas analýzy ukazujú priebeh a čas každého kroku.
 -->
 <script lang="ts">
   import type { Step } from '@ooko/client';
@@ -12,20 +11,17 @@
 
   let { pipeline }: { pipeline: Pipeline } = $props();
 
-  const INFO: Record<Step, { title: string; text: string; icon: typeof FileCode }> = {
+  const INFO: Record<Step, { title: string; icon: typeof FileCode }> = {
     static: {
       title: 'Statická analýza',
-      text: 'Validácia HTML, CSS a JavaScriptu a pravidlá rubriky nad zdrojovým kódom.',
       icon: FileCode,
     },
     runtime: {
       title: 'Prehliadač',
-      text: 'Otvorí web v Chromiu: screenshoty, prístupnosť cez axe-core a Lighthouse.',
       icon: MonitorSmartphone,
     },
     ai: {
       title: 'AI hodnotenie',
-      text: 'Posúdi kritériá, ktoré sa nedajú zmerať, a vysvetlí body.',
       icon: Sparkles,
     },
   };
@@ -70,7 +66,6 @@
             <StatusChip status="neutral">zrušené</StatusChip>
           {/if}
         </div>
-        <p>{info.text}</p>
       </div>
     </li>
   {/each}
@@ -89,7 +84,7 @@
     display: grid;
     grid-template-columns: 2.5rem minmax(0, 1fr);
     gap: var(--space-4);
-    padding-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
   }
 
   li:last-child {
@@ -153,7 +148,7 @@
   }
 
   .body {
-    padding-top: var(--space-2);
+    align-self: center;
   }
 
   .head {
@@ -167,10 +162,4 @@
     font-size: var(--text-base);
   }
 
-  p {
-    margin: var(--space-1) 0 0;
-    max-width: 40ch;
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
 </style>

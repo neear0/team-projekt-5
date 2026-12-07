@@ -21,12 +21,7 @@
 
   const PROJECT_URL = 'https://neear0.github.io/team-projekt-5/';
 
-  const CHECKS = [
-    'Validácia HTML, CSS a JavaScriptu',
-    'Prístupnosť a výkon cez axe-core a Lighthouse',
-    'Posúdenie kritérií rubriky pomocou AI',
-    'Odkaz na súbor a riadok pri každej výhrade',
-  ];
+  const CHECKS = ['Validácia HTML, CSS a JS', 'Prístupnosť a výkon', 'Hodnotenie s AI'];
 
   let password = $state('');
   let caps_lock = $state(false);
@@ -94,10 +89,6 @@
   <main class="content">
     <section class="pitch" aria-labelledby="pitch-title">
       <h1 id="pitch-title">Kontrola webových projektov podľa rubriky</h1>
-      <p class="lead">
-        Vlož odkaz na GitHub repozitár, vyber zadanie a dostaneš hodnotenie s bodmi za každé
-        kritérium.
-      </p>
       <ul class="checks">
         {#each CHECKS as check (check)}
           <li><Check aria-hidden="true" />{check}</li>
@@ -114,10 +105,7 @@
         <div class="card-body" class:shake out:fly={{ y: -8, duration: motion(160) }}>
         <div class="card-head">
           <span class="ui-badge"><LockKeyhole aria-hidden="true" /></span>
-          <div>
-            <h2>Prihlásenie</h2>
-            <p class="sub">Zadaj spoločné heslo k aplikácii.</p>
-          </div>
+          <h2>Prihlásenie</h2>
         </div>
 
         <form onsubmit={on_submit} novalidate>
@@ -155,10 +143,7 @@
 
         <details class="help">
           <summary>Nemáš heslo?</summary>
-          <p>
-            Heslo je spoločné pre celý predmet alebo tím, účty sa nezakladajú. Požiadaj oň učiteľa
-            alebo člena tímu, ktorý aplikáciu spravuje.
-          </p>
+          <p>Požiadaj o heslo učiteľa alebo tím.</p>
         </details>
         </div>
       {/if}
@@ -273,12 +258,6 @@
     font-size: var(--text-2xl);
   }
 
-  .lead {
-    margin: 0;
-    font-size: var(--text-md);
-    line-height: var(--leading-relaxed);
-    color: var(--color-text-muted);
-  }
 
   .checks {
     list-style: none;
@@ -322,11 +301,6 @@
     font-size: var(--text-xl);
   }
 
-  .sub {
-    margin: var(--space-1) 0 0;
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
 
   form {
     display: flex;

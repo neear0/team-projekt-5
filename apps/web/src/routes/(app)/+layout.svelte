@@ -22,7 +22,6 @@
       <a class="brand" href="/" aria-label="OOKO, nová analýza">
         <Logo />
       </a>
-      <span class="tagline">Kontrola webových projektov podľa rubriky</span>
       <nav class="nav" aria-label="Odkazy">
         <a href={PROJECT_URL} target="_blank" rel="noreferrer">
           <BookOpen aria-hidden="true" />
@@ -43,17 +42,8 @@
 
   <footer class="footer">
     <div class="inner">
-      <div class="about">
-        <Logo size="sm" />
-        <p>
-          Hodnotí HTML, CSS a JavaScript projekty podľa rubriky učiteľa: validátory, Lighthouse,
-          axe-core a AI. Tímový projekt č. 5.
-        </p>
-      </div>
-      <p class="privacy">
-        Server nič neukladá: kód sa stiahne len na dobu analýzy a report zostane iba v prehliadači.
-        Kľúč k AI je uložený iba v tejto karte.
-      </p>
+      <Logo size="sm" />
+      <span class="credit">Tímový projekt č. 5</span>
       <ul class="links">
         <li><a href={PROJECT_URL} target="_blank" rel="noreferrer">Web projektu</a></li>
         <li>
@@ -96,23 +86,12 @@
   }
 
   .brand {
+    margin-right: auto;
     display: inline-flex;
     padding: var(--space-1);
     margin-left: calc(-1 * var(--space-1));
     border-radius: var(--radius);
     text-decoration: none;
-  }
-
-  .tagline {
-    flex: 1;
-    min-width: 0;
-    padding-left: var(--space-4);
-    border-left: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .nav a {
@@ -154,22 +133,15 @@
   }
 
   .footer .inner {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) auto;
-    gap: var(--space-6) var(--space-8);
-    align-items: start;
-    padding-block: var(--space-8);
-  }
-
-  .footer p {
-    margin: 0;
-    max-width: 48ch;
-  }
-
-  .about {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    padding-block: var(--space-6);
+  }
+
+  .credit {
+    margin-right: auto;
   }
 
   .links {
@@ -177,8 +149,7 @@
     margin: 0;
     padding: 0;
     display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-6);
   }
 
   .links a {
@@ -195,7 +166,6 @@
   }
 
   @media (max-width: 760px) {
-    .tagline,
     .nav span,
     .header :global(.action-label) {
       display: none;
@@ -203,14 +173,6 @@
 
     .header .inner {
       gap: var(--space-2);
-    }
-
-    .brand {
-      margin-right: auto;
-    }
-
-    .footer .inner {
-      grid-template-columns: 1fr;
     }
   }
 
