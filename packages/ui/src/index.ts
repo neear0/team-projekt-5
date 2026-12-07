@@ -1,5 +1,6 @@
 // Spoločné komponenty OOKO. Štýly (tokeny, písma, základ) sa načítavajú zvlášť cez '@ooko/ui/index.css'.
 export { default as Alert } from './components/Alert.svelte';
+export { default as Backdrop } from './components/Backdrop.svelte';
 export { default as Button } from './components/Button.svelte';
 export { default as Field } from './components/Field.svelte';
 export { default as FileInput } from './components/FileInput.svelte';

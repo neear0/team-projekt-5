@@ -140,12 +140,10 @@
     flex: none;
   }
 
+  /* Stránky si šírku a okraje určujú samy (úvodná obrazovka má pozadie cez celú šírku). */
   .main {
     flex: 1;
     width: 100%;
-    max-width: var(--width-page);
-    margin: 0 auto;
-    padding: var(--space-8) var(--space-6) var(--space-16);
   }
 
   .footer {
@@ -217,8 +215,7 @@
   }
 
   @media (max-width: 600px) {
-    .inner,
-    .main {
+    .inner {
       padding-inline: var(--space-4);
     }
   }

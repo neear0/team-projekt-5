@@ -5,7 +5,16 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { fade, fly } from 'svelte/transition';
-  import { Button, Field, Loader, Logo, motion, PasswordInput, ThemeToggle } from '@ooko/ui';
+  import {
+    Backdrop,
+    Button,
+    Field,
+    Loader,
+    Logo,
+    motion,
+    PasswordInput,
+    ThemeToggle,
+  } from '@ooko/ui';
   import ArrowRight from '@lucide/svelte/icons/arrow-right';
   import Check from '@lucide/svelte/icons/check';
   import LockKeyhole from '@lucide/svelte/icons/lock-keyhole';
@@ -75,16 +84,7 @@
 </svelte:head>
 
 <div class="scene">
-  <svg class="backdrop-eye" viewBox="0 0 32 32" aria-hidden="true">
-    <path
-      d="M2 16C2 16 9 6 16 6C23 6 30 16 30 16C30 16 23 26 16 26C9 26 2 16 2 16Z"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="0.35"
-      stroke-linejoin="round"
-    />
-    <circle class="backdrop-pupil" cx="16" cy="16" r="5" fill="currentColor" />
-  </svg>
+  <Backdrop />
 
   <header class="top">
     <Logo />
@@ -105,7 +105,7 @@
       </ul>
     </section>
 
-    <div class="card">
+    <div class="card ui-glass">
       {#if redirecting}
         <div class="done" in:fade={{ duration: motion(250), delay: motion(120) }}>
           <Loader size="lg" label="Prihlásené. Otváram aplikáciu…" />
@@ -113,7 +113,7 @@
       {:else}
         <div class="card-body" class:shake out:fly={{ y: -8, duration: motion(160) }}>
         <div class="card-head">
-          <span class="badge"><LockKeyhole aria-hidden="true" /></span>
+          <span class="ui-badge"><LockKeyhole aria-hidden="true" /></span>
           <div>
             <h2>Prihlásenie</h2>
             <p class="sub">Zadaj spoločné heslo k aplikácii.</p>
@@ -183,64 +183,6 @@
     grid-template-rows: auto 1fr auto;
     min-height: 100dvh;
     overflow: hidden;
-    background-color: light-dark(#eef1f8, #0b0e16);
-    background-image:
-      radial-gradient(
-        55% 50% at 12% 18%,
-        color-mix(in oklab, var(--color-primary) 26%, transparent),
-        transparent 70%
-      ),
-      radial-gradient(
-        45% 45% at 88% 82%,
-        light-dark(rgb(96 165 250 / 0.3), rgb(37 72 200 / 0.35)),
-        transparent 70%
-      ),
-      radial-gradient(40% 40% at 70% 20%, light-dark(#ffffff, transparent), transparent 70%);
-  }
-
-  /* Jemná mriežka ako milimetrový papier, smerom k okrajom sa stráca. */
-  .scene::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(to right, light-dark(rgb(21 23 28 / 0.06), rgb(255 255 255 / 0.05)) 1px, transparent 1px),
-      linear-gradient(to bottom, light-dark(rgb(21 23 28 / 0.06), rgb(255 255 255 / 0.05)) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 75%);
-  }
-
-  .backdrop-eye {
-    position: absolute;
-    z-index: -1;
-    top: 50%;
-    right: -6vw;
-    width: min(70vw, 900px);
-    transform: translateY(-50%);
-    color: color-mix(in oklab, var(--color-primary) 22%, transparent);
-    pointer-events: none;
-  }
-
-  .backdrop-pupil {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: look 14s ease-in-out infinite;
-  }
-
-  @keyframes look {
-    0%,
-    100% {
-      transform: translate(0, 0);
-    }
-
-    30% {
-      transform: translate(-3px, -1px);
-    }
-
-    60% {
-      transform: translate(2.5px, 1px);
-    }
   }
 
   /* Vstup: obsah sa postupne vynorí zdola. */
@@ -271,9 +213,6 @@
     animation-delay: 260ms;
   }
 
-  .backdrop-eye {
-    animation: appear 1200ms var(--ease-out) both;
-  }
 
   @keyframes rise {
     from {
@@ -282,11 +221,6 @@
     }
   }
 
-  @keyframes appear {
-    from {
-      opacity: 0;
-    }
-  }
 
   .shake {
     animation: shake 380ms var(--ease-out);
@@ -373,23 +307,8 @@
     box-sizing: content-box;
   }
 
-  /* Sklenená karta: priesvitná plocha s rozmazaným pozadím a svetlou hranou. */
   .card {
     padding: var(--space-8);
-    border: 1px solid light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.1));
-    border-radius: 16px;
-    background: color-mix(in oklab, var(--color-surface) 68%, transparent);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    box-shadow:
-      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.08)),
-      0 30px 80px -30px light-dark(rgb(30 50 120 / 0.35), rgb(0 0 0 / 0.7));
-  }
-
-  @supports not (backdrop-filter: blur(1px)) {
-    .card {
-      background: var(--color-surface);
-    }
   }
 
   .card-head {
@@ -397,23 +316,6 @@
     gap: var(--space-4);
     align-items: center;
     margin-bottom: var(--space-8);
-  }
-
-  .badge {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    flex: none;
-    border-radius: 12px;
-    background: var(--color-primary);
-    color: var(--color-primary-contrast);
-    box-shadow: 0 8px 20px -8px var(--color-primary);
-  }
-
-  .badge :global(svg) {
-    width: 1.25rem;
-    height: 1.25rem;
   }
 
   h2 {
@@ -506,12 +408,6 @@
       max-width: 26rem;
     }
 
-    .backdrop-eye {
-      right: auto;
-      left: 50%;
-      width: 140vw;
-      transform: translate(-50%, -50%);
-    }
   }
 
   @media (max-width: 600px) {
