@@ -1,0 +1,8 @@
+/*
+ * Písma sa servírujú z vlastného nasadenia (balíky @fontsource), nie z Google Fonts CDN.
+ * Každý súbor má unicode-range, prehliadač stiahne len podmnožiny, ktoré stránka použije
+ * (pre slovenčinu latin a latin-ext).
+ */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/inter-tight/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';

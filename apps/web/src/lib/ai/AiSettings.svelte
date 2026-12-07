@@ -119,10 +119,8 @@
 <style>
   .settings {
     border: 1px solid var(--color-border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     background: var(--color-surface);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
   }
 
   summary {
@@ -149,10 +147,10 @@
   input,
   select {
     padding: var(--space-2);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-control);
     border-radius: var(--radius);
     font-size: 1rem;
-    background: var(--color-surface-solid);
+    background: var(--color-surface);
     color: var(--color-text);
   }
 

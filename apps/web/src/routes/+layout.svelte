@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '../app.css';
+  import '@ooko/ui/index.css';
 
   let { children } = $props();
 
@@ -40,8 +40,6 @@
     top: 0;
     z-index: 10;
     background: var(--color-surface);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
     border-bottom: 1px solid var(--color-border);
   }
 
