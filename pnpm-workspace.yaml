@@ -3,3 +3,7 @@ packages:
   - packages/*
 allowBuilds:
   esbuild: true
+overrides:
+  # Jedna verzia, inak vzniknú dve kópie Lighthouse a na Verceli chýbajú jeho súbory
+  # (flow-report/assets), krok 2 potom spadne.
+  '@opentelemetry/api': 1.9.1
