@@ -94,6 +94,14 @@ odkiaľ ich Node nájde z ľubovoľného balíka v `.pnpm`. Vercel povolí najvi
 hviezdičky. Ak po aktualizácii Lighthouse niečo chýba, v logoch funkcie bude `ENOENT` alebo
 `Cannot find module` s presnou cestou.
 
+**Cesta sa môže zmeniť.** Vzor v `vercel.json` je relatívny ku koreňu projektu (`apps/api`) a Vercel
+ukladá balíky do `apps/api/node_modules/.pnpm/`, preto začína `node_modules/.pnpm/…`. Do 7. 12. 2026
+bol sklad balíkov v koreni repozitára a vzor začínal `../../node_modules/.pnpm/…`. Keď Vercel
+zmenil umiestnenie, vzor prestal nájsť čokoľvek a `/api/runtime` aj `/api/probe` padali na `ENOENT`
+pri `flow-report/assets/standalone-flow-template.html`. Pri takejto chybe zistiť skutočné miesto
+výpisom `fs.readdirSync('node_modules/.pnpm')` v build príkaze a vo `vercel logs` a vzor opraviť.
+Nepomáha mazanie build cache ani jedna kópia Lighthouse.
+
 ## Etapa 1: čo zmerať na preview nasadení
 
 Otvoriť `https://<preview-url>/api/probe` aspoň 3×, prvé volanie je studený štart.
