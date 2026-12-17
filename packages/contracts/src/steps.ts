@@ -120,3 +120,20 @@ export const AiResponse = z.object({
   findings: z.array(Finding).default([]),
 });
 export type AiResponse = z.infer<typeof AiResponse>;
+
+// Zoznam študentských webov na výber
+
+export const Student = z.object({
+  meno: z.string(),
+  /** Názov webu, napr. „Tenisky“. */
+  nazov: z.string(),
+  /** Adresa webu na analýzu, končí lomkou. */
+  url: z.string(),
+  dokumentacia: z.string().optional(),
+});
+export type Student = z.infer<typeof Student>;
+
+export const StudentiResponse = z.object({
+  skupiny: z.array(z.object({ nazov: z.string(), studenti: z.array(Student) })),
+});
+export type StudentiResponse = z.infer<typeof StudentiResponse>;

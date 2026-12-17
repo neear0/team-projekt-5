@@ -144,6 +144,10 @@ so zvýraznenými riadkami z nálezov.
 
 ## Formulár
 
+- **Výber študentského webu:** `await client.studenti()` vráti skupiny a weby (`meno`, `nazov`,
+  `url`) z `/api/studenti`. UI má ponúknuť dva zdroje: odkaz na GitHub a výber zo zoznamu (skupina,
+  potom študent, môže byť vyhľadávanie podľa mena). Zvolená `url` ide do `repo_url` rovnako ako
+  odkaz na GitHub, `analyze` funguje s oboma bez zmeny. Zoznam má 111 webov v 7 skupinách.
 - **Repozitár:** iba `https://github.com/vlastnik/repo`, voliteľne `/tree/vetva/priecinok`.
   Repozitár musí byť verejný.
 - **Rubrika:** výber z `rubrics/*.yaml` alebo nahratie vlastného YAML. `parse_rubric` vráti

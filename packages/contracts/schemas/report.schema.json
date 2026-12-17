@@ -15,7 +15,7 @@
       "type": "string",
       "maxLength": 300,
       "format": "uri",
-      "description": "https://github.com/vlastnik/repozitar[/tree/vetva/cesta]"
+      "description": "https://github.com/vlastnik/repozitar[/tree/vetva/cesta] alebo https://bcstudent.fpvucm.sk/~meno/"
     },
     "rubric": {
       "type": "object",

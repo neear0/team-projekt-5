@@ -5,6 +5,7 @@ Backend webovej aplikácie: Vercel Functions v `api/`, logika v `packages/*`.
 | Endpoint | Metóda | Stav |
 |---|---|---|
 | `/api/health` | GET | verzia, región, `server_ai` (server má kľúč pre AI); bez prihlásenia |
+| `/api/studenti` | GET | zoznam študentských webov na výber (skupiny, mená, adresy), pre prihlásených |
 | `/api/login` | POST `{ password }` | prihlásenie, nastaví cookie `ooko_session` |
 | `/api/logout` | POST | odhlásenie |
 | `/api/static` | POST `{ repo_url, rubric }` | krok 1: stiahne repozitár, vyhodnotí statické pravidlá (`packages/analyzer`) |
@@ -120,6 +121,30 @@ Vercel (5. 11. 2026, `fra1`, Chromium 153, 3 volania): **Lighthouse dobehne**.
 
 Funkcia má 78 MB, pamäť procesu 480–510 MB z 2 GB. Chromium musí bežať bez
 `--single-process`, inak Lighthouse skončí po 30 s timeoutom.
+
+## Zdroje: GitHub aj živé weby
+
+`repo_url` v krokoch 1 a 2 môže byť verejný GitHub repozitár alebo živý web na povolenom serveri
+(predvolene študentské weby `https://bcstudent.fpvucm.sk/~meno/`). Web sa stiahne ako súbory
+(`fetch_site` v `packages/analyzer/src/site_fetch.ts`): úvodná stránka a všetko, na čo vedú odkazy
+v jeho priečinku (stránky, štýly vrátane `url()` a `@import`, skripty, obrázky, médiá). Odkazy
+mimo priečinka študenta sa nesledujú. Limity: 400 súborov, 25 MB spolu, súbor nad 4 MB (video)
+sa nestiahne, ostane prázdny zástupca, aby odkaz nebol rozbitý. Presmerovanie sa nasleduje iba
+v rámci toho istého webu.
+
+| Premenná | Na čo |
+|---|---|
+| `SITE_HOSTS` | povolené servery oddelené čiarkou, predvolene `bcstudent.fpvucm.sk`. Iné adresy server neotvára (ochrana pred SSRF). |
+| `STUDENTI_URL` | stránka so zoznamom webov, predvolene `https://bcstudent.fpvucm.sk/~testuser/it/2026-2027.html` |
+
+`GET /api/studenti` vráti `{ skupiny: [{ nazov, studenti: [{ meno, nazov, url, dokumentacia? }] }] }`
+zo stránky predmetu (zakomentované weby vynechá) a drží ho hodinu v pamäti, aby sa školský server
+zbytočne nezaťažoval. Živý web sa stiahne dvakrát (v kroku 1 aj 2), pri hromadnom hodnotení
+stoviek webov treba posielať požiadavky po jednom s odstupom.
+
+**Pozor pri hromadnom hodnotení:** verejný W3C validátor obmedzuje počet požiadaviek, pri sérii
+analýz začne hlásiť „neodpovedá“ a pravidlo `html.valid` sa preskočí. Na stovky webov treba
+vlastný Nu Html Checker.
 
 ## Krok 1: statická analýza
 
