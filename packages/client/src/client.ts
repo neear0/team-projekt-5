@@ -4,6 +4,7 @@ import {
   HealthResponse,
   RuntimeResponse,
   StaticResponse,
+  StudentiResponse,
   type AiConfig,
   type AiRequest,
   type ErrorCode,
@@ -120,6 +121,8 @@ export function create_client(options: ClientOptions = {}) {
 
   const client = {
     health: (signal?: AbortSignal) => call('/api/health', HealthResponse, undefined, signal),
+    /** Zoznam študentských webov na výber (skupiny, mená, adresy). */
+    studenti: (signal?: AbortSignal) => call('/api/studenti', StudentiResponse, undefined, signal),
 
     /** Krok 1: statická analýza (HTML, CSS, JS, súbory). Trvá zvyčajne 1–5 s. */
     static_step: (request: StaticRequest, signal?: AbortSignal) =>

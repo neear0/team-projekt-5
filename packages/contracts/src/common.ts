@@ -1,10 +1,15 @@
 import { z } from 'zod';
 
-/** Odkaz na verejný GitHub repozitár. Iné hosty server neprijíma. */
+/**
+ * Zdroj na analýzu: verejný GitHub repozitár alebo živý web na povolenom serveri
+ * (predvolene študentské weby na bcstudent.fpvucm.sk). Iné hosty server neprijíma.
+ */
 export const RepoUrl = z
-  .url({ protocol: /^https$/, hostname: /^github\.com$/ })
+  .url({ protocol: /^https$/, hostname: /^(github\.com|bcstudent\.fpvucm\.sk)$/ })
   .max(300)
-  .describe('https://github.com/vlastnik/repozitar[/tree/vetva/cesta]');
+  .describe(
+    'https://github.com/vlastnik/repozitar[/tree/vetva/cesta] alebo https://bcstudent.fpvucm.sk/~meno/',
+  );
 
 export const ErrorCode = z.enum([
   'bad_request',
