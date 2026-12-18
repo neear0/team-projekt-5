@@ -56,6 +56,23 @@ export const Rule = z.discriminatedUnion('type', [
     .describe('Stránka má neprázdne <meta name="…" content="…"> pre všetky uvedené mená.'),
   z
     .strictObject({
+      type: z.literal('html.lang'),
+      scope: Scope.default('each_page'),
+    })
+    .describe('Element <html> má atribút lang s platným kódom jazyka (napr. sk, en, cs-CZ).'),
+  z
+    .strictObject({
+      type: z.literal('html.no_empty_headings'),
+    })
+    .describe('Žiadny nadpis h1–h6 nie je prázdny (musí mať text alebo obrázok s alt).'),
+  z
+    .strictObject({
+      type: z.literal('html.forbidden_tags'),
+      tags: z.array(TagName).min(1),
+    })
+    .describe('Web nepoužíva žiadny z uvedených elementov (napr. div, font, center).'),
+  z
+    .strictObject({
       type: z.literal('html.favicon'),
       scope: Scope.default('each_page'),
     })

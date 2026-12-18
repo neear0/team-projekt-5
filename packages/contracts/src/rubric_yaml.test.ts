@@ -8,6 +8,7 @@ const rubrics_dir = new URL('../../../rubrics/', import.meta.url);
 /** Koľko bodov má mať každá ukážková rubrika. */
 const expected_points: Record<string, number> = {
   'formular.yaml': 20,
+  'html-testy.yaml': 100,
   'osobna-stranka.yaml': 20,
   'webove-sidlo.yaml': 100,
 };

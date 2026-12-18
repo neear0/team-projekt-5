@@ -232,3 +232,61 @@ a LM Studio sa majú volať priamo z prehliadača.
 Do logu ide iba `{"step":"ai","code","message","cause","status"}`, nie prompt.
 
 Testy používajú `MockLanguageModelV4` z `ai/test`, kľúč netreba.
+
+## Export reportu
+
+`@ooko/client` vie report previesť na súbor, UI ho má ponúknuť na stiahnutie:
+
+```ts
+import { export_report, export_filename } from '@ooko/client';
+
+const text = export_report(report, 'md'); // 'json' | 'md' | 'html'
+const name = export_filename(report, 'md'); // ooko-viktorakulenko-2026-12-19.md
+```
+
+- **JSON**: celý report, dá sa znova načítať.
+- **Markdown**: zhrnutie, body po častiach, nálezy s radou.
+- **HTML**: samostatný súbor so štýlmi, otvorí sa v prehliadači bez servera. Text z reportu sa
+  vkladá bezpečne (escapovaný), takže komentár v kóde študenta nemôže do reportu dostať skript.
+
+Odkaz pri nálezoch vedie na riadok v GitHube, pri živom webe na súbor na jeho adrese.
+
+## Hromadné hodnotenie do CSV
+
+`scripts/hromadne.ts` vezme zoznam študentských webov (`load_studenti`), prejde ich po jednom
+s pauzou a výsledky uloží do CSV (oddeľovač `;`, s BOM, otvorí sa v Exceli). CSV sa ukladá po
+každom webe, takže pri prerušení sa nič nestratí. Chyba jedného webu (nedostupný, 404) beh
+nezastaví a zapíše sa do stĺpca `chyba`.
+
+```bash
+cd apps/api
+node --conditions=ooko-source scripts/hromadne.ts --skupina BcD1906 --vystup bcd1906.csv
+node --conditions=ooko-source scripts/hromadne.ts --meno hudek --prehliadac --ai
+```
+
+| Voľba | Na čo |
+|---|---|
+| `--skupina <text>`, `--meno <text>`, `--limit <n>` | výber webov zo zoznamu |
+| `--rubrika <súbor>` | iná rubrika, predvolene `rubrics/webove-sidlo.yaml` |
+| `--prehliadac` | aj krok 2 (screenshoty, axe, Lighthouse), treba `BROWSER_CHANNEL` alebo `CHROMIUM_PATH` |
+| `--ai` | aj AI hodnotenie so serverovým kľúčom (`GEMINI_API_KEY`, `GEMINI_MODEL`) |
+| `--pauza <ms>` | pauza medzi webmi, predvolene 4000 |
+| `--reporty <priečinok>` | uloží aj report každého webu ako JSON |
+
+Bez `--ai` majú kritériá iba pre AI 0 bodov, body sú teda spodná hranica. Verejný W3C validátor
+pri dlhých sériách začne hlásiť „neodpovedá“ (pravidlo sa preskočí, v CSV je stĺpec
+`preskocene`), preto je predvolená pauza a odporúčame hodnotiť po skupinách.
+
+## Pravidlá na kontrolu testovacích webov
+
+Okrem pravidiel zo zadania má rubrika tieto, ktoré použila hlavne vetva `test` (`html_testy`):
+
+| Pravidlo | Čo kontroluje |
+|---|---|
+| `html.lang` | `<html lang>` s platným kódom jazyka (`sk`, `en`, `cs-CZ`), na každej stránke |
+| `html.no_empty_headings` | žiadny nadpis h1–h6 nie je prázdny (obrázok s `alt` v nadpise sa počíta) |
+| `html.forbidden_tags` | web nepoužíva uvedené elementy (napr. `div`) |
+
+Rubrika `rubrics/html-testy.yaml` ich spája s ostatnými pravidlami tak, aby každá chyba
+z `manifest.csv` mala aspoň jedno pravidlo. Skript `scripts/test_weby.ts <priečinok>` prejde
+testovacie weby a porovná výsledok s očakávaným (PASS alebo FAIL).

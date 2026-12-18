@@ -114,7 +114,14 @@ export function github_line_url(repo_url: string, file: string, line?: number): 
     /^https:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?(?:\/tree\/([^/]+)(?:\/(.*))?)?\/?$/.exec(
       repo_url,
     );
-  if (!match) return repo_url;
+  if (!match) {
+    // Živý web: súbor je na adrese webu, napr. https://server/~meno/index.html
+    try {
+      return new URL(file, repo_url.endsWith('/') ? repo_url : `${repo_url}/`).href;
+    } catch {
+      return repo_url;
+    }
+  }
   const [, owner = '', repo = '', ref = 'HEAD', subdir = ''] = match;
   const path = subdir ? `${subdir.replace(/\/+$/, '')}/${file}` : file;
   return `https://github.com/${owner}/${repo}/blob/${ref}/${path}${line ? `#L${String(line)}` : ''}`;
