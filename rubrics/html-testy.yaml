@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../packages/contracts/schemas/rubric.schema.json
+# Rubrika pre testovacie weby v html_testy (vetva test): každá chyba v manifest.csv
+# má aspoň jedno pravidlo, ktoré ju zachytí. Slúži na kontrolu agenta, nie na známkovanie.
+version: 1
+id: html-testy
+title: 'Testovacie weby, HTML kontrola'
+description: >
+  Kontrola HTML štruktúry, platnosti, sémantiky a zakázaných elementov. Body sú iba orientačné,
+  dôležité je, ktoré pravidlá web nespĺňa.
+
+criteria:
+  - id: validita
+    title: Platné HTML
+    points: 15
+    rules:
+      - type: html.valid
+        max_errors: 0
+
+  - id: kostra
+    title: Kostra stránky
+    points: 15
+    rules:
+      - type: html.head
+      - type: html.lang
+      - type: html.meta
+        names: [description]
+
+  - id: sematika
+    title: Sémantické elementy
+    points: 15
+    rules:
+      - type: html.uses_tags
+        tags: [main, header, nav, footer]
+        scope: each_page
+      - type: html.forbidden_tags
+        tags: [div]
+
+  - id: nadpisy
+    title: Nadpisy
+    points: 15
+    rules:
+      - type: html.heading_levels
+        min: 3
+      - type: html.no_empty_headings
+
+  - id: text
+    title: Textové elementy a zoznamy
+    points: 15
+    rules:
+      - type: html.uses_tags
+        tags: [strong, q, ol]
+        scope: site
+
+  - id: media
+    title: Obrázky, mapa a video
+    points: 15
+    rules:
+      - type: html.img_alt
+      - type: html.uses_tags
+        tags: [map, area, video]
+        scope: site
+
+  - id: css
+    title: CSS efekt obrázkov
+    points: 10
+    rules:
+      - type: css.uses_properties
+        properties: [transform, transition]
+        match: any
+        selector_includes: [img, ':hover']

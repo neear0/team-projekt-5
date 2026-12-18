@@ -63,6 +63,16 @@ function list(items: Iterable<string>): string {
   return [...items].join(', ');
 }
 
+/** Platný kód jazyka podľa BCP 47 v zjednodušenom tvare: sk, en, cs-CZ, zh-Hant. */
+const LANG_CODE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/i;
+
+/** Nadpis, ktorý obsahuje iba obrázok s popisom (napr. logo), nie je prázdny. */
+function has_image_with_alt(el: Element): boolean {
+  return selectAll<AnyNode, Element>('img[alt]', el).some(
+    (img) => (img.attribs.alt ?? '').trim() !== '',
+  );
+}
+
 const NO_PAGES = outcome(false, 'V repozitári nie je žiadna HTML stránka.');
 
 /**
@@ -468,6 +478,76 @@ export function evaluate_rule(rule: Rule, ctx: RuleContext): Outcome {
         `Meta informácie (${list(rule.names)}) sú vyplnené.`,
         (n) => `Meta informácie chýbajú na ${String(n)} stránkach.`,
       );
+
+    case 'html.lang':
+      return per_page(
+        site,
+        rule.scope,
+        (p) => {
+          const html = select(p, 'html')[0];
+          const lang = html?.attribs.lang?.trim() ?? '';
+          if (LANG_CODE.test(lang)) return [];
+          return [
+            finding(
+              rule,
+              lang === ''
+                ? 'Element <html> nemá atribút lang.'
+                : `Atribút lang="${lang}" nie je platný kód jazyka.`,
+              html ? at(p, html) : { file: p.path },
+              'Pridaj <html lang="sk"> (alebo kód iného jazyka, napr. en).',
+            ),
+          ];
+        },
+        'Stránky majú v <html> platný atribút lang.',
+        (n) => `Atribút lang chýba alebo je neplatný na ${String(n)} stránkach.`,
+      );
+
+    case 'html.no_empty_headings': {
+      if (site.pages.length === 0) return NO_PAGES;
+      const problems = site.pages.flatMap((p) =>
+        select(p, 'h1, h2, h3, h4, h5, h6')
+          .filter((el) => textContent(el).trim() === '')
+          .filter((el) => !has_image_with_alt(el))
+          .map((el) =>
+            finding(
+              rule,
+              `Nadpis <${el.name}> je prázdny.`,
+              at(p, el),
+              'Daj do nadpisu text alebo prázdny nadpis odstráň.',
+            ),
+          ),
+      );
+      return outcome(
+        problems.length === 0,
+        problems.length === 0
+          ? 'Žiadny nadpis nie je prázdny.'
+          : `Prázdnych nadpisov: ${String(problems.length)}.`,
+        problems,
+      );
+    }
+
+    case 'html.forbidden_tags': {
+      if (site.pages.length === 0) return NO_PAGES;
+      const problems = site.pages.flatMap((p) =>
+        rule.tags.flatMap((tag) =>
+          select(p, tag).map((el) =>
+            finding(
+              rule,
+              `Element <${tag}> sa na tomto webe nesmie používať.`,
+              at(p, el),
+              `Nahraď <${tag}> vhodnejším sémantickým elementom (section, article, p, ul …).`,
+            ),
+          ),
+        ),
+      );
+      return outcome(
+        problems.length === 0,
+        problems.length === 0
+          ? `Web nepoužíva zakázané elementy (${list(rule.tags)}).`
+          : `Zakázané elementy sa použili ${count(problems.length, 'raz', 'razy', 'ráz')}.`,
+        problems,
+      );
+    }
 
     case 'html.favicon':
       return per_page(

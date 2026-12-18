@@ -8,7 +8,7 @@ import { join, relative } from 'node:path';
 import { analyze_static } from '@ooko/analyzer';
 import { parse_rubric, type RuleResult } from '@ooko/contracts';
 
-const [dir_arg, rubric_path = '../../../rubrics/webove-sidlo.yaml'] = process.argv.slice(2);
+const [dir_arg, rubric_path = '../../../rubrics/html-testy.yaml'] = process.argv.slice(2);
 if (!dir_arg) throw new Error('Použitie: test_weby.ts <priecinok> [rubrika.yaml]');
 const dir: string = dir_arg;
 

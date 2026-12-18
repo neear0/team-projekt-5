@@ -170,6 +170,65 @@
                   "properties": {
                     "type": {
                       "type": "string",
+                      "const": "html.lang"
+                    },
+                    "scope": {
+                      "default": "each_page",
+                      "type": "string",
+                      "enum": [
+                        "site",
+                        "each_page"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Element <html> má atribút lang s platným kódom jazyka (napr. sk, en, cs-CZ)."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "html.no_empty_headings"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Žiadny nadpis h1–h6 nie je prázdny (musí mať text alebo obrázok s alt)."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "html.forbidden_tags"
+                    },
+                    "tags": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9-]*$"
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "tags"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Web nepoužíva žiadny z uvedených elementov (napr. div, font, center)."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
                       "const": "html.favicon"
                     },
                     "scope": {
