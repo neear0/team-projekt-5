@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>Ooko – Aplikácia</title>
+    <title>OOKO – Aplikácia</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
         <a href="index.html" class="brand">
-            <div class="logo-placeholder">O</div>
-            <span class="brand-name">Ooko</span>
+            <img src="favicon.svg" alt="" class="logo" width="28" height="28">
+            <span class="brand-name">OOKO</span>
         </a>
         <nav>
             <a href="index.html">Domov</a>
@@ -26,13 +26,13 @@
 
     <main class="aplikacia">
         <div class="hero">
-            <h2>Ako aplikácia funguje</h2>
+            <h1>Ako aplikácia funguje</h1>
             <p class="uvod-podtitul">
-                Od prihlásenia po hotový code review: cesta jedného repozitára cez Ooko, krok za krokom.
+                Od prihlásenia po hotový code review: cesta jedného repozitára cez OOKO, krok za krokom.
             </p>
         </div>
 
-        <ol class="tok-prehlad" aria-label="Prehľad krokov">
+        <ol class="tok-prehlad">
             <li><a href="#krok-prihlasenie">Prihlásenie</a></li>
             <li><a href="#krok-zadanie">Repozitár a rubrika</a></li>
             <li><a href="#krok-analyza">Analýza</a></li>
@@ -45,7 +45,7 @@
             <li class="tok-krok" id="krok-prihlasenie">
                 <div class="tok-text">
                     <span class="tok-stitok">Krok 1</span>
-                    <h3>Prihlásenie heslom</h3>
+                    <h2>Prihlásenie heslom</h2>
                     <p>
                         Aplikácia nemá používateľské účty ani databázu. Vstup chráni jedno
                         spoločné heslo, ktoré učiteľ rozdá svojej skupine (alebo ho dostane od nás).
@@ -59,7 +59,7 @@
                 <figure class="tok-obrazok">
                     <a href="images/project/Screenshot_000.png">
                         <img src="images/project/Screenshot_000.png" width="919" height="451" loading="lazy"
-                             alt="Prihlasovacia obrazovka aplikácie ooko s jedným poľom Heslo a tlačidlom Prihlásiť sa">
+                             alt="Prihlasovacia obrazovka aplikácie OOKO s jedným poľom Heslo a tlačidlom Prihlásiť sa">
                     </a>
                     <figcaption>Prihlasovacia obrazovka: stačí zadať heslo od učiteľa alebo tímu.</figcaption>
                 </figure>
@@ -69,7 +69,7 @@
             <li class="tok-krok" id="krok-zadanie">
                 <div class="tok-text">
                     <span class="tok-stitok">Krok 2</span>
-                    <h3>Výber repozitára a rubriky</h3>
+                    <h2>Výber repozitára a rubriky</h2>
                     <p>
                         Používateľ vloží odkaz na GitHub repozitár. Môže ukazovať aj na konkrétnu
                         vetvu alebo priečinok (napr. <code>/tree/testovacia-stranka</code>).
@@ -95,7 +95,7 @@
             <li class="tok-krok tok-krok-siroky" id="krok-analyza">
                 <div class="tok-text">
                     <span class="tok-stitok">Krok 3</span>
-                    <h3>Analýza prebieha v troch fázach</h3>
+                    <h2>Analýza prebieha v troch fázach</h2>
                     <p>
                         Po kliknutí na <em>Analyzovať</em> prehliadač postupne zavolá tri samostatné
                         serverové funkcie. Každá sa tak zmestí do časového limitu a pri chybe sa
@@ -139,7 +139,7 @@
             <li class="tok-krok" id="krok-vysledok">
                 <div class="tok-text">
                     <span class="tok-stitok">Krok 4</span>
-                    <h3>Výsledok: body, súhrn a Lighthouse</h3>
+                    <h2>Výsledok: body, súhrn a Lighthouse</h2>
                     <p>
                         Na vrchu reportu je názov rubriky a celkové skóre, tu <strong>75,5 zo 100 bodov</strong>.
                         Pod ním je krátky súhrn od AI: čo sa študentovi podarilo a čo má opraviť
@@ -168,7 +168,7 @@
             <li class="tok-krok" id="krok-detail">
                 <div class="tok-text">
                     <span class="tok-stitok">Krok 5</span>
-                    <h3>Konkrétne rady, kde a čo opraviť</h3>
+                    <h2>Konkrétne rady, kde a čo opraviť</h2>
                     <p>
                         Splnené kritériá majú zelené body a krátky komentár, napríklad že CSS je prehľadne
                         okomentované. Nesplnené kritérium je červené: tu „Efekty na obrázkoch“
@@ -201,7 +201,7 @@
             <a href="dokumenty.html">Dokumenty</a>
             <a href="tim.html">Tím</a>
         </nav>
-        <p>&copy; 2026 Ooko</p>
+        <p>&copy; 2026 OOKO</p>
     </footer>
 
 </body>

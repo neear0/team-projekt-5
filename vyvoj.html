@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>Ooko – Vývoj</title>
+    <title>OOKO – Vývoj</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
         <a href="index.html" class="brand">
-            <div class="logo-placeholder">O</div>
-            <span class="brand-name">Ooko</span>
+            <img src="favicon.svg" alt="" class="logo" width="28" height="28">
+            <span class="brand-name">OOKO</span>
         </a>
         <nav>
             <a href="index.html">Domov</a>
@@ -26,13 +26,13 @@
 
     <main class="siroke">
         <div class="hero">
-            <h2>Vývoj</h2>
+            <h1>Vývoj</h1>
             <p class="uvod-podtitul">Na čom pracujeme a čo sme si dohodli na stretnutiach.</p>
         </div>
 
         <div class="vyvoj-rozlozenie">
         <div class="card">
-            <h3>Plán a úlohy</h3>
+            <h2>Plán a úlohy</h2>
             <p class="trello-info">Aktuálny stav z nášho Trello boardu, aktualizuje sa približne každých 30 minút.</p>
             <div id="trello-board" class="trello-board">
                 <p>Načítavam...</p>
@@ -40,7 +40,7 @@
         </div>
 
         <div class="card">
-            <h3>História zmien</h3>
+            <h2>História zmien</h2>
             <p class="trello-info">Posledné zmeny vo všetkých vetvách okrem main.</p>
             <div id="git-historia" class="git-historia">
                 <p>Načítavam...</p>
@@ -49,7 +49,7 @@
         </div>
 
         <div class="card">
-            <h3>Vetvy a commity</h3>
+            <h2>Vetvy a commity</h2>
             <p class="trello-info">Všetky vetvy repozitára a ich commity okrem vetvy main. Každý bod je jeden commit, odkaz vedie na GitHub. Prstenec je zlúčenie vetvy, prerušovaná čiara ukazuje, odkiaľ zlúčenie prišlo. Najnovšie commity sú vpravo.</p>
             <div id="vetvy-graf" class="vetvy-hlavny">
                 <p>Načítavam...</p>
@@ -57,7 +57,7 @@
         </div>
 
         <div class="card">
-            <h3>Zápisnice zo stretnutí</h3>
+            <h2>Zápisnice zo stretnutí</h2>
 
             <details class="zapisnica">
                 <summary>Zápisnica č. 7: 15. 12. 2026</summary>
@@ -285,7 +285,7 @@
             <details class="zapisnica">
                 <summary>Zápisnica č. 4: 26. 11. 2026</summary>
                 <div class="zapisnica-telo">
-                    <h4>Program</h4>
+                    <h3>Program</h3>
                     <ol>
                         <li>Stav úloh podľa Trella</li>
                         <li>Čo je hotové: aplikácia, nasadenie, prihlásenie</li>
@@ -294,13 +294,13 @@
                         <li>Úlohy na ďalšie obdobie</li>
                     </ol>
 
-                    <h4>Stav úloh podľa Trella</h4>
+                    <h3>Stav úloh podľa Trella</h3>
                     <ul>
                         <li>Úlohy z týždňov 1 až 4 sú splnené. Z týždňa 5 je hotové aj to, čo bolo naplánované až na druhú polovicu projektu: AI vrstva s ochranou pred prompt injection a zobrazenie reportu v aplikácii.</li>
                         <li>Chýbajú nastavenia AI v aplikácii a testovanie na viacerých vzorkách.</li>
                     </ul>
 
-                    <h4>Čo je hotové</h4>
+                    <h3>Čo je hotové</h3>
                     <ul>
                         <li>Celá aplikácia beží na Verceli na adrese <a href="https://ooko-api.vercel.app">ooko-api.vercel.app</a>, prístup je chránený heslom.</li>
                         <li><strong>Krok 1</strong> (statická analýza): validácia HTML a CSS, kontrola JavaScriptu a pravidlá rubriky, 2 až 4 sekundy.</li>
@@ -309,7 +309,7 @@
                         <li>Aplikácia (SvelteKit) zobrazuje priebeh analýzy a report s bodmi, zhodnotením a nálezmi.</li>
                     </ul>
 
-                    <h4>Výsledky testov</h4>
+                    <h3>Výsledky testov</h3>
                     <div class="tabulka-wrap">
                         <table>
                             <tr>
@@ -335,13 +335,13 @@
                         <li>AI dáva pri opakovaní body s rozdielom do 0,5 bodu, budeme to sledovať pri porovnaní s ručným hodnotením.</li>
                     </ul>
 
-                    <h4>Nový postup pri nasadzovaní</h4>
+                    <h3>Nový postup pri nasadzovaní</h3>
                     <ul>
                         <li>Hotová práca sa zlučuje do vetvy <code>deployment</code>, z ktorej sa aplikácia automaticky nasadí na Vercel.</li>
                         <li>Web projektu zostáva na GitHub Pages.</li>
                     </ul>
 
-                    <h4>Úlohy</h4>
+                    <h3>Úlohy</h3>
                     <div class="tabulka-wrap">
                         <table>
                             <tr>
@@ -387,26 +387,26 @@
             <details class="zapisnica">
                 <summary>Zápisnica č. 3: 4. 11. 2026</summary>
                 <div class="zapisnica-telo">
-                    <h4>Program</h4>
+                    <h3>Program</h3>
                     <ol>
                         <li>Testovacie weby</li>
                         <li>Čo presne budeme testovať</li>
                         <li>Rozdelenie úloh: web projektu a frontend aplikácie</li>
                     </ol>
 
-                    <h4>Testovacie weby</h4>
+                    <h3>Testovacie weby</h3>
                     <ul>
                         <li>Dohodli sme sa, že vytvoríme testovacie weby, na ktorých budeme overovať kontroly agenta.</li>
                         <li>Weby budú obsahovať zámerné chyby aj správne riešenia, aby sa dalo overiť, či agent chyby nájde a správne riešenia neoznačí ako chybné.</li>
                     </ul>
 
-                    <h4>Čo presne budeme testovať</h4>
+                    <h3>Čo presne budeme testovať</h3>
                     <ul>
                         <li>Upresnili sme, čo presne bude agent na webových projektoch kontrolovať.</li>
                         <li>Kontroly budú vychádzať z rubrík, ktoré už vie backend načítať z YAML.</li>
                     </ul>
 
-                    <h4>Rozdelenie úloh: web projektu a frontend aplikácie</h4>
+                    <h3>Rozdelenie úloh: web projektu a frontend aplikácie</h3>
                     <ul>
                         <li>Rozdelili sme úlohy medzi web projektu (landing page na GitHub Pages) a frontend webovej aplikácie.</li>
                         <li>Web projektu a aplikácia budú mať naďalej spoločný vzhľad podľa grafickej šablóny.</li>
@@ -417,7 +417,7 @@
             <details class="zapisnica">
                 <summary>Zápisnica č. 2: 26. 10. 2026</summary>
                 <div class="zapisnica-telo">
-                    <h4>Program</h4>
+                    <h3>Program</h3>
                     <ol>
                         <li>Web projektu</li>
                         <li>Grafika a logo</li>
@@ -425,7 +425,7 @@
                         <li>Trello, plán a úlohy</li>
                     </ol>
 
-                    <h4>Web projektu</h4>
+                    <h3>Web projektu</h3>
                     <ul>
                         <li>Člen tímu pripravil web projektu v klasickom HTML a CSS a nasadil ho na GitHub Pages.</li>
                         <li>Web má stránky Domov, Motivačný list, Tím a Vývoj.</li>
@@ -433,18 +433,18 @@
                         <li>Technológie nie sú pevné. Web zostáva zatiaľ v HTML a CSS, UI aplikácie bude pravdepodobne v Astro.</li>
                     </ul>
 
-                    <h4>Grafika a logo</h4>
+                    <h3>Grafika a logo</h3>
                     <ul>
                         <li>Členovia tímu pracovali na grafike webu a na logu projektu.</li>
                         <li>Grafická šablóna sa použije aj pri aplikácii, aby mali obe časti rovnaký vzhľad.</li>
                     </ul>
 
-                    <h4>Pracovný názov projektu</h4>
+                    <h3>Pracovný názov projektu</h3>
                     <ul>
-                        <li>Dohodli sme sa na pracovnom názve <strong>Ooko</strong>. Názov sa môže ešte zmeniť.</li>
+                        <li>Dohodli sme sa na pracovnom názve <strong>OOKO</strong>. Názov sa môže ešte zmeniť.</li>
                     </ul>
 
-                    <h4>Trello, plán a úlohy</h4>
+                    <h3>Trello, plán a úlohy</h3>
                     <ul>
                         <li>Harmonogram na najbližšie týždne je v Trelle, úlohy majú termíny.</li>
                         <li>Najbližší termín je 28. 10. 2026: motivačný dokument (PDF), úvodná prezentácia tímu (PDF) a web projektu (logo, grafická šablóna, stránka Tím, úvodná zápisnica a stránka Dokumenty).</li>
@@ -456,13 +456,13 @@
             <details class="zapisnica">
                 <summary>Zápisnica č. 1: úvodné stretnutie</summary>
                 <div class="zapisnica-telo">
-                    <h4>Program</h4>
+                    <h3>Program</h3>
                     <ol>
                         <li>Zvolenie technologického stacku</li>
                         <li>Rozdelenie projektu do etáp</li>
                     </ol>
 
-                    <h4>Rozdelenie projektu do etáp</h4>
+                    <h3>Rozdelenie projektu do etáp</h3>
                     <div class="tabulka-wrap">
                         <table>
                             <tr>
@@ -509,7 +509,7 @@
                     </div>
                     <p>Etapy 1 až 3 a začiatok etapy 4 plánujeme zvládnuť zhruba v prvej polovici semestra. Ako hlavné technické riziko sme určili beh Lighthouse na Chromiu vo Vercel Function, preto sa overí čo najskôr.</p>
 
-                    <h4>Úlohy zo stretnutia</h4>
+                    <h3>Úlohy zo stretnutia</h3>
                     <ul>
                         <li>Motivačný dokument (PDF), do 28. 10. 2026</li>
                         <li>Úvodná prezentácia tímu (PDF), do 28. 10. 2026</li>
@@ -529,7 +529,7 @@
             <a href="dokumenty.html">Dokumenty</a>
             <a href="tim.html">Tím</a>
         </nav>
-        <p>&copy; 2026 Ooko</p>
+        <p>&copy; 2026 OOKO</p>
     </footer>
 
     <script src="trello.js"></script>
