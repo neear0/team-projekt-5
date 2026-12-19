@@ -4,9 +4,9 @@
  "vetvy": [
   {
    "nazov": "01-web-setup",
-   "pocet": 23,
+   "pocet": 27,
    "od": "2026-10-27T02:24:35+01:00",
-   "do": "2026-12-19T02:06:16+01:00",
+   "do": "2026-12-19T11:46:53+01:00",
    "url": "https://github.com/neear0/team-projekt-5/tree/01-web-setup"
   },
   {
@@ -644,6 +644,18 @@
    "rodicia": []
   },
   {
+   "sha": "bc00bd6",
+   "sprava": "Tmavý dizajn webu, nová úvodná stránka, logo a favicon",
+   "autor": "gama412",
+   "datum": "2026-12-18T20:45:45+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/bc00bd61f45c9ede47efb5be61306581eeee2a0a",
+   "avatar": "https://avatars.githubusercontent.com/gama412?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "ba29567"
+   ]
+  },
+  {
    "sha": "4946056",
    "sprava": "Nové pravidlá, export reportu a hromadné hodnotenie do CSV",
    "autor": "neear0",
@@ -714,6 +726,44 @@
    "vetva": "feature/zip-upload",
    "rodicia": [
     "2e9ce2c"
+   ]
+  },
+  {
+   "sha": "e659035",
+   "sprava": "Merge branch '01-web-setup' into uvodna-stranka",
+   "autor": "David Kocák",
+   "datum": "2026-12-19T10:45:56+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/e6590354d27c9d3a69803ce1414772fc61858cc4",
+   "avatar": "https://avatars.githubusercontent.com/u/117754425?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "bc00bd6",
+    "21d0123"
+   ]
+  },
+  {
+   "sha": "34a3408",
+   "sprava": "Merge pull request #3 from gama412/uvodna-stranka",
+   "autor": "neear0",
+   "datum": "2026-12-19T04:59:17-05:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/34a34082f612a5887c49c242e90758b0936d7a85",
+   "avatar": "https://avatars.githubusercontent.com/u/49129022?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "21d0123",
+    "e659035"
+   ]
+  },
+  {
+   "sha": "9bd52c2",
+   "sprava": "Working files commited",
+   "autor": "Marián Hollý",
+   "datum": "2026-12-19T11:46:53+01:00",
+   "url": "https://github.com/neear0/team-projekt-5/commit/9bd52c2b944ab2402e0d0ba8e3e2fab07cacb954",
+   "avatar": "https://avatars.githubusercontent.com/u/97178172?v=4",
+   "vetva": "01-web-setup",
+   "rodicia": [
+    "34a3408"
    ]
   }
  ]
