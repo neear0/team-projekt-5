@@ -6,7 +6,7 @@ export const MAX_ARCHIVE_BYTES = 25 * 1024 * 1024;
 export const MAX_UNPACKED_BYTES = 80 * 1024 * 1024;
 export const MAX_FILES = 3000;
 
-export type RepoErrorCode = 'not_found' | 'payload_too_large' | 'upstream_error';
+export type RepoErrorCode = 'not_found' | 'payload_too_large' | 'upstream_error' | 'invalid_archive';
 
 export class RepoError extends Error {
   readonly code: RepoErrorCode;

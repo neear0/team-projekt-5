@@ -3,7 +3,13 @@
   import type { Finding } from '@ooko/contracts';
   import { StatusChip } from '@ooko/ui';
 
-  let { findings, repo_url }: { findings: Finding[]; repo_url: string } = $props();
+  let {
+    findings,
+    repo_url,
+  }: {
+    findings: Finding[];
+    repo_url?: string | undefined;
+  } = $props();
 
   const severity_label = { error: 'chyba', warning: 'upozornenie', info: 'info' } as const;
 
@@ -36,14 +42,20 @@
         <div class="body">
           <p class="message">{finding.message}</p>
           {#if finding.file}
-            <a
-              class="location"
-              href={github_line_url(repo_url, finding.file, finding.line)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {finding.file}{finding.line ? `:${finding.line}` : ''}
-            </a>
+            {#if repo_url}
+              <a
+                class="location"
+                href={github_line_url(repo_url, finding.file, finding.line)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {finding.file}{finding.line ? `:${finding.line}` : ''}
+              </a>
+            {:else}
+              <span class="location">
+                {finding.file}{finding.line ? `:${finding.line}` : ''}
+              </span>
+            {/if}
           {/if}
           {#if finding.hint}
             <p class="hint">{finding.hint}</p>

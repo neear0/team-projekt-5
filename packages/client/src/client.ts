@@ -47,11 +47,13 @@ export interface ClientOptions {
 
 export type Step = 'static' | 'runtime' | 'ai';
 
-export interface AnalyzeInput {
-  repo_url: string;
+export type AnalyzeInput = {
   rubric: Rubric;
   ai: AiConfig;
-}
+} & (
+    | { repo_url: string; archive?: never }
+    | { archive: File; repo_url?: never }
+  );
 
 export interface AnalyzeOptions {
   signal?: AbortSignal;
@@ -71,6 +73,18 @@ export interface Analysis {
 
 export type Client = ReturnType<typeof create_client>;
 
+function create_zip_form(
+  archive: File,
+  rubric: Rubric,
+): FormData {
+  const form = new FormData();
+
+  form.append('archive', archive);
+  form.append('rubric', JSON.stringify(rubric));
+
+  return form;
+}
+
 export function create_client(options: ClientOptions = {}) {
   const base_url = (options.base_url ?? '').replace(/\/+$/, '');
   const do_fetch = options.fetch ?? ((input, init) => fetch(input, init));
@@ -84,8 +98,12 @@ export function create_client(options: ClientOptions = {}) {
     const init: RequestInit = {
       ...(body !== undefined && {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body),
+        ...(body instanceof FormData
+          ? { body }
+          : {
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(body),
+          }),
       }),
       ...(signal && { signal }),
     };
@@ -128,9 +146,33 @@ export function create_client(options: ClientOptions = {}) {
     static_step: (request: StaticRequest, signal?: AbortSignal) =>
       call('/api/static', StaticResponse, request, signal),
 
+    static_zip_step: (
+      archive: File,
+      rubric: Rubric,
+      signal?: AbortSignal,
+    ) =>
+      call(
+        '/api/static',
+        StaticResponse,
+        create_zip_form(archive, rubric),
+        signal,
+      ),
+
     /** Krok 2: web v prehliadači (screenshoty, axe, Lighthouse). Trvá 10–20 s. */
     runtime_step: (request: RuntimeRequest, signal?: AbortSignal) =>
       call('/api/runtime', RuntimeResponse, request, signal),
+
+    runtime_zip_step: (
+      archive: File,
+      rubric: Rubric,
+      signal?: AbortSignal,
+    ) =>
+      call(
+        '/api/runtime',
+        RuntimeResponse,
+        create_zip_form(archive, rubric),
+        signal,
+      ),
 
     /** Krok 3: AI hodnotenie a body za kritériá. */
     ai_step: (request: AiRequest, signal?: AbortSignal) =>
@@ -141,7 +183,7 @@ export function create_client(options: ClientOptions = {}) {
      * Keď jeden krok zlyhá, ostatné sa zrušia a vyhodí sa `ApiError`.
      */
     async analyze(input: AnalyzeInput, options: AnalyzeOptions = {}): Promise<Analysis> {
-      const { repo_url, rubric, ai } = input;
+      const { repo_url, archive, rubric, ai } = input;
       const controller = new AbortController();
       const abort = () => {
         controller.abort();
@@ -158,8 +200,24 @@ export function create_client(options: ClientOptions = {}) {
       try {
         if (options.signal?.aborted) throw new ApiError(null, 'aborted', 'Analýza bola zrušená.');
         const [static_result, runtime_result] = await Promise.all([
-          step('static', () => client.static_step({ repo_url, rubric }, controller.signal)),
-          step('runtime', () => client.runtime_step({ repo_url, rubric }, controller.signal)),
+          step('static', () =>
+            archive
+              ? client.static_zip_step(
+                archive, rubric, controller.signal,
+              )
+              : client.static_step(
+                { repo_url, rubric }, controller.signal,
+              ),
+          ),
+          step('runtime', () =>
+            archive
+              ? client.runtime_zip_step(
+                archive, rubric, controller.signal,
+              )
+              : client.runtime_step(
+                { repo_url, rubric }, controller.signal,
+              ),
+          ),
         ]);
         const ai_result = await step('ai', () =>
           client.ai_step(
@@ -169,7 +227,9 @@ export function create_client(options: ClientOptions = {}) {
         );
         return {
           report: build_report({
-            repo_url,
+            ...(archive
+              ? { archive_name: archive.name }
+              : { repo_url }),
             rubric,
             ai_config: ai,
             static: static_result,

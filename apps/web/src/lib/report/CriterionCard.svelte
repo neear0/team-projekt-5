@@ -3,7 +3,13 @@
   import FindingList from './FindingList.svelte';
   import { criterion_status, StatusChip } from '@ooko/ui';
 
-  let { criterion, repo_url }: { criterion: CriterionResult; repo_url: string } = $props();
+  let {
+    criterion,
+    repo_url,
+  }: {
+    criterion: CriterionResult;
+    repo_url?: string | undefined;
+  } = $props();
 
   const status = $derived(criterion_status(criterion.points, criterion.max_points));
 </script>
@@ -69,5 +75,4 @@
     font-size: var(--text-md);
     line-height: var(--leading-relaxed);
   }
-
 </style>

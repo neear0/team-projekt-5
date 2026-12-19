@@ -19,6 +19,7 @@ export const ErrorCode = z.enum([
   'method_not_allowed',
   'payload_too_large',
   'upstream_error',
+  'invalid_archive',
   'internal',
 ]);
 export type ErrorCode = z.infer<typeof ErrorCode>;

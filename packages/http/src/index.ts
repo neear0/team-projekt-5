@@ -90,3 +90,78 @@ export function post_handler<S extends z.ZodType>(
     }
   };
 }
+
+export function post_form_handler(
+  run: (input: FormData, request: Request) => Promise<unknown>,
+): (request: Request) => Promise<Response> {
+  return async (request) => {
+    try {
+      const declared = Number(
+        request.headers.get('content-length') ?? 0,
+      );
+
+      if (declared > MAX_BODY_BYTES) {
+        throw new HttpError(
+          413,
+          'payload_too_large',
+          'Požiadavka je príliš veľká.',
+        );
+      }
+
+      const chunks: Uint8Array[] = [];
+      let size = 0;
+      const reader = request.body?.getReader();
+
+      if (!reader) {
+        throw new HttpError(
+          400,
+          'bad_request',
+          'Požiadavka neobsahuje dáta.',
+        );
+      }
+
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+
+          if (done) break;
+
+          size += value.byteLength;
+
+          if (size > MAX_BODY_BYTES) {
+            await reader.cancel();
+
+            throw new HttpError(
+              413,
+              'payload_too_large',
+              'Požiadavka je príliš veľká.',
+            );
+          }
+
+          chunks.push(value);
+        }
+      } finally {
+        reader.releaseLock();
+      }
+
+      let form: FormData;
+
+      try {
+        form = await new Response(
+          Buffer.concat(chunks),
+          { headers: request.headers },
+        ).formData();
+      } catch {
+        throw new HttpError(
+          400,
+          'bad_request',
+          'Neplatné dáta formulára.',
+        );
+      }
+
+      return json(await run(form, request));
+    } catch (err) {
+      return error_response(err);
+    }
+  };
+}

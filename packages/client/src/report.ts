@@ -12,7 +12,8 @@ import type {
 } from '@ooko/contracts';
 
 export interface ReportInput {
-  repo_url: string;
+  repo_url?: string;
+  archive_name?: string;
   rubric: Rubric;
   /** API kľúč sa do reportu nedostane, berie sa iba poskytovateľ a model. */
   ai_config: AiConfig;
@@ -40,7 +41,12 @@ export function build_report(input: ReportInput): Report {
   return {
     version: 1,
     generated_at: (input.generated_at ?? new Date()).toISOString(),
-    repo_url: input.repo_url,
+    ...(input.repo_url !== undefined && {
+      repo_url: input.repo_url,
+    }),
+    ...(input.archive_name !== undefined && {
+      archive_name: input.archive_name,
+    }),
     rubric: { id: input.rubric.id, title: input.rubric.title },
     points: round(sum(input.ai.criteria.map((c) => c.points))),
     max_points: sum(input.rubric.criteria.map((c) => c.points)),
@@ -49,9 +55,9 @@ export function build_report(input: ReportInput): Report {
       ai_config.provider === 'none'
         ? null
         : {
-            provider: ai_config.provider,
-            model: 'model' in ai_config ? ai_config.model : (input.ai.model ?? 'neznámy'),
-          },
+          provider: ai_config.provider,
+          model: 'model' in ai_config ? ai_config.model : (input.ai.model ?? 'neznámy'),
+        },
     criteria: input.ai.criteria,
     lighthouse: input.runtime.lighthouse,
     findings,

@@ -11,7 +11,6 @@
   const report = $derived(analysis.report);
   const groups = $derived(group_criteria(report.criteria));
 
-
   function group_id(i: number): string {
     return `group-${i}`;
   }
@@ -22,6 +21,11 @@
     <ScoreMeter points={report.points} max_points={report.max_points} />
     <div class="heading">
       <h2>{report.rubric.title}</h2>
+
+      {#if report.archive_name}
+        <p class="source">ZIP archív: {report.archive_name}</p>
+      {/if}
+
       {#if report.summary}
         <p class="summary">{report.summary}</p>
       {/if}
@@ -90,10 +94,16 @@
     border-bottom: 1px solid var(--color-border);
   }
 
+  .source {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
   h2 {
     font-size: var(--text-xl);
   }
-
 
   .heading {
     display: flex;

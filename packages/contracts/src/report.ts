@@ -7,7 +7,8 @@ import { CriterionResult, LighthouseScores } from './steps.ts';
 export const Report = z.object({
   version: z.literal(1),
   generated_at: z.iso.datetime(),
-  repo_url: RepoUrl,
+  repo_url: RepoUrl.optional(),
+  archive_name: z.string().min(1).optional(),
   rubric: z.object({ id: z.string(), title: z.string() }),
   points: z.number().min(0),
   max_points: z.number().positive(),
@@ -18,5 +19,12 @@ export const Report = z.object({
   lighthouse: LighthouseScores.nullable(),
   /** Všetky nálezy nástrojov, aj tie, ktoré nepatria k žiadnemu kritériu. */
   findings: z.array(Finding),
-});
+}).refine(
+  (report) =>
+    (report.repo_url !== undefined) !==
+    (report.archive_name !== undefined),
+  {
+    message: 'Report musí obsahovať práve jeden zdroj projektu.',
+  },
+);
 export type Report = z.infer<typeof Report>;

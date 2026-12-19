@@ -3,7 +3,13 @@
   import { fade, fly, slide } from 'svelte/transition';
   import { prefersReducedMotion } from 'svelte/motion';
   import { ApiError, create_client, type Analysis } from '@ooko/client';
-  import { max_points, RepoUrl, type AiConfig, type Rubric, type RubricIssue } from '@ooko/contracts';
+  import {
+    max_points,
+    RepoUrl,
+    type AiConfig,
+    type Rubric,
+    type RubricIssue,
+  } from '@ooko/contracts';
   import {
     Alert,
     Backdrop,
@@ -56,6 +62,9 @@
   let server_ai = $state(false);
   let ai_config = $state<AiConfig>({ provider: 'none' });
   let report_el = $state<HTMLElement | null>(null);
+  let zip_file = $state<File | null>(null);
+  let project_source = $state<'github' | 'zip'>('github');
+  let zip_error = $state<string | null>(null);
 
   let controller: AbortController | null = null;
 
@@ -111,9 +120,23 @@
 
   async function on_submit(event: SubmitEvent) {
     event.preventDefault();
-    repo_touched = true;
+
+    if (!ready || !selected_rubric || running) return;
+
     const url = repo_url.trim();
-    if (!ready || !selected_rubric || running || !RepoUrl.safeParse(url).success) return;
+
+    if (project_source === 'github') {
+      repo_touched = true;
+
+      if (!RepoUrl.safeParse(url).success) return;
+    } else {
+      if (!zip_file) {
+        zip_error = 'Vyber ZIP archív projektu.';
+        return;
+      }
+    }
+
+    const source = project_source === 'zip' && zip_file ? { archive: zip_file } : { repo_url: url };
 
     running = true;
     error_message = null;
@@ -123,7 +146,11 @@
 
     try {
       analysis = await client.analyze(
-        { repo_url: url, rubric: selected_rubric, ai: ai_config },
+        {
+          ...source,
+          rubric: selected_rubric,
+          ai: ai_config,
+        },
         {
           signal: controller.signal,
           on_progress: (step, state) => {
@@ -156,6 +183,28 @@
   function on_cancel() {
     controller?.abort();
   }
+
+  function on_zip_file(file: File) {
+    zip_error = null;
+    zip_file = null;
+
+    if (!file.name.toLowerCase().endsWith('.zip')) {
+      zip_error = 'Vyber súbor vo formáte ZIP.';
+      return;
+    }
+
+    if (file.size === 0) {
+      zip_error = 'ZIP súbor je prázdny.';
+      return;
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+      zip_error = 'ZIP archív môže mať maximálne 4 MB.';
+      return;
+    }
+
+    zip_file = file;
+  }
 </script>
 
 <svelte:head>
@@ -168,8 +217,8 @@
     <div class="intro">
       <h1>Ohodnoť webový projekt podľa rubriky</h1>
       <p class="lead">
-        Vlož odkaz na GitHub repozitár a vyber zadanie. OOKO skontroluje kód, otvorí web
-        a pridelí body za každé kritérium.
+        Vlož odkaz na GitHub repozitár a vyber zadanie. OOKO skontroluje kód, otvorí web a pridelí
+        body za každé kritérium.
       </p>
     </div>
 
@@ -194,26 +243,48 @@
       </div>
 
       <form onsubmit={on_submit} novalidate>
-        <Field
-          label="Repozitár na GitHube"
-          hint="Aj priečinok: …/tree/vetva/priecinok"
-          error={repo_error}
-        >
+        <Field label="Zdroj projektu">
           {#snippet children(control)}
-            <Input
-              {...control}
-              type="url"
-              inputmode="url"
-              autocomplete="url"
-              spellcheck="false"
-              bind:value={repo_url}
-              onblur={() => (repo_touched = true)}
-              placeholder="https://github.com/vlastnik/repo"
-              required
-              disabled={running}
-            />
+            <Select {...control} bind:value={project_source} disabled={running}>
+              <option value="github">GitHub repozitár</option>
+              <option value="zip">ZIP archív</option>
+            </Select>
           {/snippet}
         </Field>
+        {#if project_source === 'github'}
+          <Field
+            label="Repozitár na GitHube"
+            hint="Aj priečinok: …/tree/vetva/priecinok"
+            error={repo_error}
+          >
+            {#snippet children(control)}
+              <Input
+                {...control}
+                type="url"
+                inputmode="url"
+                autocomplete="url"
+                spellcheck="false"
+                bind:value={repo_url}
+                onblur={() => (repo_touched = true)}
+                placeholder="https://github.com/vlastnik/repo"
+                required
+                disabled={running}
+              />
+            {/snippet}
+          </Field>
+        {:else}
+          <Field label="Projektový ZIP" error={zip_error}>
+            {#snippet children(control)}
+              <FileInput
+                {...control}
+                accept=".zip,application/zip,application/x-zip-compressed"
+                prompt="Vyber ZIP súbor alebo ho sem pretiahni"
+                onfile={on_zip_file}
+                disabled={running}
+              />
+            {/snippet}
+          </Field>
+        {/if}
 
         <div class="rubric">
           <Field label="Zadanie (rubrika)">
@@ -230,14 +301,14 @@
 
           {#key rubric_key}
             {#if selected_rubric}
-            <p class="rubric-meta" in:fade={{ duration: motion(250) }}>
-              <span class="figure"
-                >{criteria_count(selected_rubric.criteria.length)} · {max_points(selected_rubric)} b.</span
-              >
-              {#if selected_rubric.description}
-                <span class="rubric-desc">{selected_rubric.description}</span>
-              {/if}
-            </p>
+              <p class="rubric-meta" in:fade={{ duration: motion(250) }}>
+                <span class="figure">
+                  {criteria_count(selected_rubric.criteria.length)} · {max_points(selected_rubric)} b.
+                </span>
+                {#if selected_rubric.description}
+                  <span class="rubric-desc">{selected_rubric.description}</span>
+                {/if}
+              </p>
             {/if}
           {/key}
 
@@ -289,7 +360,10 @@
         {/if}
 
         <div class="actions">
-          <Button type="submit" disabled={!ready || running}>
+          <Button
+            type="submit"
+            disabled={!ready || running || (project_source === 'zip' && !zip_file)}
+          >
             {#key !ready ? 'loading' : running ? running_label : 'idle'}
               <span class="button-label" in:fade={{ duration: motion(200) }}>
                 {#if !ready}
@@ -343,7 +417,8 @@
     gap: var(--space-12) clamp(var(--space-12), 8vw, var(--space-24));
     max-width: var(--width-page);
     margin: 0 auto;
-    padding: clamp(var(--space-16), 10vw, var(--space-24)) clamp(var(--space-4), 4vw, var(--space-12));
+    padding: clamp(var(--space-16), 10vw, var(--space-24))
+      clamp(var(--space-4), 4vw, var(--space-12));
   }
 
   .intro {
